@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5fbf6">
+  <meta name="description" content="Kenali NIVORA, aplikasi untuk mengelola produk, penitipan, penjualan, dan laporan usaha konsinyasi. Coba demo interaktif tanpa akun.">
+  <meta property="og:title" content="NIVORA — Kelola usaha titipan lebih mudah">
+  <meta property="og:description" content="Coba langsung simulasi pengelolaan produk, penitipan, penjualan, dan laporan NIVORA.">
+  <meta property="og:type" content="website">
+  <title>NIVORA — Kelola usaha titipan lebih mudah</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+  <link rel="stylesheet" href="landing.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Lewati ke konten</a>
+<svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="m3 7 9-4 9 4-9 5-9-5zm0 0v10l9 4 9-4V7M12 12v9M8 5l9 5"/></symbol>
+  <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9l2-6h14l2 6M4 12v9h16v-9M9 21v-7h6v7M3 9c0 4 6 4 6 0 0 4 6 4 6 0 0 4 6 4 6 0"/></symbol>
+  <symbol id="i-stack" viewBox="0 0 24 24"><path d="m3 7 9-4 9 4-9 5-9-5zm0 5 9 5 9-5M3 17l9 5 9-5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h17M7 16v-4m5 4V8m5 8V4"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2V3zm3 5h8m-8 4h8m-8 4h5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5M5 9a8 8 0 0 1 14-3l1 2M4 16l1 2a8 8 0 0 0 14-3"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10z"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></symbol>
+  <symbol id="i-consign" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="18" rx="2"/><path d="M9 4V2h6v2m-8 9 3 3 6-6"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M5 18h14l-2-3V9a5 5 0 0 0-10 0v6l-2 3zm5 3h4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12zM3 3l18 18"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-tune" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/><circle cx="8" cy="6" r="2" fill="white"/><circle cx="16" cy="12" r="2" fill="white"/><circle cx="10" cy="18" r="2" fill="white"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 6h16M9 6V4h6v2m-9 0 1 15h10l1-15M10 10v7m4-7v7"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 5h12v11H2zM14 9h4l4 4v3h-8M5 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm13 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></symbol>
+</svg>
+<header class="topbar">
+  <div class="shell nav">
+    <a class="brand" href="./" aria-label="NIVORA, beranda"><img src="assets/logo.png" alt="" width="42" height="42"><span>NIVORA</span></a>
+    <nav aria-label="Navigasi utama">
+      <a href="#demo">Demo</a><a href="#fitur">Fitur</a><a href="#cara-kerja">Cara kerja</a><a href="#legal">Legal</a>
+    </nav>
+    <a class="nav-cta" href="#hubungi">Hubungi kami <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main id="content">
+  <section class="hero shell" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="live-dot"></span> Aplikasi konsinyasi untuk UMKM</p>
+      <h1 id="hero-title">Usaha titipan<br><span class="hero-line">lebih <em>terpantau.</em></span></h1>
+      <p class="intro">Kelola produk, pantau barang di setiap toko, dan lihat hasil penjualan dalam satu aplikasi yang dirancang untuk pemilik usaha.</p>
+      <div class="actions">
+        <a class="button primary" href="#demo"><svg class="icon"><use href="#i-play"/></svg> Jelajahi Demo</a>
+        <a class="button secondary" href="#hubungi">Mulai Sekarang <span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="hero-note"><svg class="icon"><use href="#i-check"/></svg> Coba langsung tanpa login</p>
+    </div>
+    <figure class="hero-visual">
+      <div class="visual-stage">
+        <div class="visual-grid" aria-hidden="true"></div>
+        <div class="hero-dashboard flutter-phone"><img class="flutter-preview-image" src="assets/flutter-home.png" alt="Tampilan Beranda NIVORA yang dirender dari aplikasi Flutter"></div>
+        <div class="float-note" aria-hidden="true"><span class="float-icon"><svg class="icon"><use href="#i-check"/></svg></span><span><b>Penjualan tercatat</b><small>Ringkasan diperbarui</small></span></div>
+      </div>
+      <figcaption>Dashboard dengan data simulasi</figcaption>
+    </figure>
+  </section>
+
+  <section class="demo-section" id="demo" aria-labelledby="demo-title">
+    <div class="shell">
+      <div class="section-heading centered">
+        <p class="eyebrow">Demo interaktif</p>
+        <h2 id="demo-title">Coba alur NIVORA sendiri.</h2>
+        <p>Tambahkan produk, titipkan ke toko, lalu catat penjualan. Alur dan layar demo mengikuti aplikasi NIVORA di ponsel.</p>
+      </div>
+      <div class="demo-frame">
+        <div class="demo-toolbar">
+          <div class="demo-brand"><img src="assets/logo.png" alt="" width="30" height="30"><b>NIVORA</b><span class="demo-tag">Demo</span></div>
+          <button class="text-button" id="reset-demo" type="button"><svg class="icon"><use href="#i-refresh"/></svg> Ulangi demo</button>
+        </div>
+        <p class="demo-feedback" id="demo-feedback" role="status" hidden></p>
+        <div class="demo-app-wrap">
+          <div class="phone-demo flutter-phone" aria-label="Demo Flutter NIVORA"><iframe id="flutter-demo" src="flutter-demo/" title="Demo interaktif aplikasi NIVORA" loading="lazy"></iframe></div>
+          <aside class="demo-explainer">
+            <p class="eyebrow">Di dalam aplikasi</p>
+            <h3>Alur nyata usaha titipan.</h3>
+            <p>Pakai navigasi bawah seperti di APK NIVORA. Mulai dari Produk, buat Penitipan, lalu buka Penjualan dari Beranda untuk mencatat hasil pengecekan.</p>
+            <div class="flow-line"><span>01</span> Buat produk</div>
+            <div class="flow-line"><span>02</span> Titipkan ke mitra</div>
+            <div class="flow-line"><span>03</span> Catat barang terjual</div>
+            <div class="flow-line"><span>04</span> Lihat hasil di Laporan</div>
+            <p class="demo-hint">Seluruh isian berjalan sebagai simulasi lokal di browser.</p>
+          </aside>
+        </div>
+        <div class="guide-bar"><div><span class="nav-caption">Coba langsung</span><p>Gunakan menu di dalam aplikasi. Isian demo tersimpan sementara selama halaman terbuka.</p></div></div>
+      </div>
+      <p class="demo-disclaimer">Layar demo dirender oleh Flutter dari source aplikasi NIVORA. Data contoh hanya tersimpan selama halaman terbuka.</p>
+    </div>
+  </section>
+
+  <section class="story-section shell" id="cara-kerja" aria-labelledby="story-title">
+    <div class="section-heading">
+      <p class="eyebrow">Cara kerja</p>
+      <h2 id="story-title">Dari barang masuk hingga laporan.</h2>
+      <p>Ikuti alur pencatatan usaha konsinyasi langkah demi langkah.</p>
+    </div>
+    <div class="story-layout">
+      <div class="story-steps">
+        <article class="story-step is-active" data-story="products"><span>01</span><div><h3>Siapkan produk</h3><p>Simpan nama, harga dasar, dan stok produk agar siap dititipkan.</p></div></article>
+        <article class="story-step" data-story="consignments"><span>02</span><div><h3>Catat penitipan</h3><p>Pilih toko dan jumlah barang. Stok tersedia ikut berkurang saat penitipan dikonfirmasi.</p></div></article>
+        <article class="story-step" data-story="sales"><span>03</span><div><h3>Catat barang terjual</h3><p>Periksa saldo titipan dan konfirmasi jumlah yang terjual untuk mencatat hasil penjualan.</p></div></article>
+        <article class="story-step" data-story="reports"><span>04</span><div><h3>Lihat laporan</h3><p>Bandingkan hasil penjualan produk dan toko menurut periode.</p></div></article>
+      </div>
+      <div class="story-visual">
+        <div class="story-preview flutter-phone" id="story-preview" aria-hidden="true"><img id="story-image" src="assets/flutter-products.png" alt=""></div>
+        <p class="story-caption" id="story-caption">01 / 04 · Produk</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="features-section" id="fitur" aria-labelledby="features-title">
+    <div class="shell">
+      <div class="section-heading">
+        <p class="eyebrow">Fitur utama</p>
+        <h2 id="features-title">Satu tempat untuk usaha titipan.</h2>
+        <p>Informasi penting tersusun dari pencatatan awal sampai evaluasi penjualan.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature"><span class="feature-icon"><svg class="icon"><use href="#i-box"/></svg></span><h3>Katalog produk</h3><p>Kelola produk, stok, dan tanggal kedaluwarsa dalam satu daftar.</p></article>
+        <article class="feature"><span class="feature-icon"><svg class="icon"><use href="#i-store"/></svg></span><h3>Mitra dan penitipan</h3><p>Catat toko tujuan, jumlah barang, dan harga titip yang disepakati.</p></article>
+        <article class="feature"><span class="feature-icon"><svg class="icon"><use href="#i-receipt"/></svg></span><h3>Pengecekan penjualan</h3><p>Catat barang terjual dan sisa titipan saat melakukan pengecekan.</p></article>
+        <article class="feature"><span class="feature-icon"><svg class="icon"><use href="#i-chart"/></svg></span><h3>Laporan usaha</h3><p>Pelajari hasil per produk dan toko melalui laporan berdasarkan periode.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="plans-section shell" aria-labelledby="plans-title">
+    <div class="section-heading">
+      <p class="eyebrow">Paket NIVORA</p>
+      <h2 id="plans-title">Pilih sesuai kebutuhan usaha.</h2>
+      <p>Mulai dengan akses Pro selama 14 hari. Harga di bawah mengikuti katalog awal dan dapat berubah sesuai paket yang tersedia di aplikasi.</p>
+    </div>
+    <div class="plan-grid">
+      <article class="plan"><h3>Personal</h3><p>Untuk usaha yang mulai berkembang.</p><strong>Rp29.000 <small>/ bulan</small></strong><ul><li>Hingga 10 toko dan 100 produk aktif</li><li>Pengingat, Maps, dan pengecekan</li><li>Laporan dasar dan ekspor PDF</li></ul></article>
+      <article class="plan"><h3>Pro</h3><p>Untuk pengelolaan toko yang lebih luas.</p><strong>Rp59.000 <small>/ bulan</small></strong><ul><li>Hingga 30 toko dan 300 produk aktif</li><li>Analitik dan filter lanjutan</li><li>Ekspor PDF dan Excel</li></ul></article>
+    </div>
+  </section>
+
+  <section class="faq-section shell" aria-labelledby="faq-title">
+    <div class="section-heading"><p class="eyebrow">FAQ</p><h2 id="faq-title">Pertanyaan yang sering muncul.</h2></div>
+    <div class="faq-list">
+      <details><summary>Apakah perlu akun untuk mencoba demo?</summary><p>Demo bisa digunakan langsung di halaman ini. Data simulasi disimpan selama halaman terbuka dan dapat diatur ulang kapan saja.</p></details>
+      <details><summary>Kapan penjualan dicatat?</summary><p>Penjualan tercatat ketika jumlah barang terjual dikonfirmasi pada pengecekan. Nilainya mengikuti harga titip yang disimpan pada penitipan.</p></details>
+      <details><summary>Apakah demo terhubung ke data usaha saya?</summary><p>Demo menggunakan data contoh di browser. Akun dan data usaha asli tetap terpisah.</p></details>
+    </div>
+  </section>
+
+  <section class="contact shell" id="hubungi" aria-labelledby="contact-title">
+    <div><p class="eyebrow">Kenali NIVORA</p><h2 id="contact-title">Siap merapikan usaha titipan?</h2><p>Hubungi tim NIVORA untuk informasi aplikasi dan cara memulai.</p></div>
+    <a class="button light" href="mailto:{{SUPPORT_EMAIL}}?subject=Mulai%20Menggunakan%20NIVORA">Hubungi tim <span aria-hidden="true">↗</span></a>
+  </section>
+  <section class="legal-links shell" id="legal" aria-labelledby="legal-title">
+    <div class="section-heading"><p class="eyebrow">Informasi</p><h2 id="legal-title">Legal &amp; bantuan</h2></div>
+    <div class="legal-link-grid">
+      <a href="syarat-dan-ketentuan/">Syarat &amp; Ketentuan <span aria-hidden="true">↗</span></a>
+      <a href="kebijakan-privasi/">Kebijakan Privasi <span aria-hidden="true">↗</span></a>
+      <a href="support/">Pusat Bantuan <span aria-hidden="true">↗</span></a>
+      <a href="hapus-akun/">Hapus Akun <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</main>
+<footer class="footer"><div class="shell footer-inner">
+  <a class="brand" href="./"><img src="assets/logo.png" alt="" width="36" height="36"><span>NIVORA</span></a>
+  <span>Manajemen usaha konsinyasi</span><a href="#top">Kembali ke atas ↑</a>
+</div></footer>
+</body>
+</html>

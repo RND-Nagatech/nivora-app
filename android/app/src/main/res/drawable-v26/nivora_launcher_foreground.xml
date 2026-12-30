@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Keep the original mark inside the visible area of adaptive icon masks. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/nivora_foreground"
+    android:insetLeft="12.5%"
+    android:insetTop="12.5%"
+    android:insetRight="12.5%"
+    android:insetBottom="12.5%" />

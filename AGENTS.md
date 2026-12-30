@@ -1,0 +1,12 @@
+# Flutter NIVORA
+
+Ikuti root AGENTS.md, README_FLUTTER.md, README aplikasi dan DESIGN.md.
+
+- Wajib Bloc<Event, State> via flutter_bloc; jangan gunakan Cubit, LoadCubit atau SubmitCubit.
+- Pisahkan data/domain/presentation; domain pure Dart. UI mengirim add(event), handler on<Event>, render memakai BlocBuilder/BlocSelector.
+- constants/API config, ApiClient, GetIt dan GoRouter terpusat. Jangan membuat Dio/URL literal di page atau mengakses TokenStore dari widget.
+- Fitur aktif: splashscreen, login data/domain/presentation dengan autentikasi backend, register dan lupa password aktif, Home dashboard, Produk dengan workspace owner dan CRUD katalog/foto, serta system_health. Instalasi awal/cache bersih memulai `/` → Mulai → `/splashscreen/2` → Lanjut → `/splashscreen/3` → Mulai Sekarang → `/login`; buka ulang setelah intro selesai langsung `/login`. Lewati hanya tersedia pada langkah 2 dan membuka `/login`. Health tetap terpisah di `/foundation`. Login wajib verifikasi backend; Home hanya dari state sesi terverifikasi dan membaca `GET /reports/dashboard`. Tab bisnis selain Produk masih layar awal. Baca docs/AUTHENTICATION.md dan API_CONTRACT.md; jangan menambahkan adapter preview.
+- Splashscreen memakai aset asli Splashscrenn/1.png, 2.png, 3.png dan logo.png dengan contain, SafeArea dan native system bars seperti NALARA; jangan menggambar clock/baterai/frame device. Ketiga desain mengikuti mockup; langkah 3 tidak memiliki tombol Lewati sesuai DEC-026. Navigasi antar langkah memakai push/back; masuk login memakai go. Bloc menahan tap ganda dan pulih setelah back. Penanda intro selesai disimpan di cache hanya saat Lewati atau Mulai Sekarang; splash tidak membuat request API.
+- Application ID Android dan bundle ID iOS adalah `id.giapp.nivora` sesuai keputusan rilis. Mengubah ID dari build lama membuat instalasi aplikasi baru. Upload key disimpan lokal dan diabaikan Git. HTTP hanya development/debug; release memerlukan HTTPS.
+- Pasca perubahan Dart jalankan format-check dan flutter analyze. Unit/widget tests disertakan sebagai sumber; jangan menjalankan device/API/test runtime/build/simulator secara implisit.
+- LoginBloc singleton dimiliki aplikasi, sementara Bloc halaman lainnya factory; RouterRefresh hanya adapter stream GoRouter. Firebase Core/Messaging bersifat opsional melalui FIREBASE_ENABLED; lihat docs/FIREBASE_SETUP.md. Payment dan Bluetooth belum diaktifkan. Integrasi harus mengikuti contract yang disahkan, bukan credential NALARA.

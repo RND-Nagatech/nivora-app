@@ -1,0 +1,663 @@
+{
+  "empty/stores": {
+    "items": []
+  },
+  "empty/products": {
+    "workspaceReady": false,
+    "items": [],
+    "total": 0,
+    "page": 1,
+    "limit": 20
+  },
+  "empty/consignments": {
+    "workspaceReady": false,
+    "items": [],
+    "total": 0,
+    "page": 1,
+    "limit": 20,
+    "summary": {
+      "totalConsignments": 0,
+      "totalQty": 0,
+      "totalValue": 0
+    }
+  },
+  "empty/reports/dashboard": {
+    "month": "2026-12",
+    "businessName": null,
+    "workspaceReady": false,
+    "totalSales": 0,
+    "soldUnits": 0,
+    "receivedAmount": 0,
+    "previousSales": 0,
+    "growthPercent": null,
+    "outstanding": 0,
+    "consignedQty": 0,
+    "expiringBatchCount": 0,
+    "salesTrend": [],
+    "activities": []
+  },
+  "empty/reminders": {
+    "items": []
+  },
+  "empty/subscriptions/current": {
+    "workspaceReady": false,
+    "plans": [],
+    "checkoutAvailable": false,
+    "subscription": null,
+    "invoices": []
+  },
+  "/reports/analytics/sales-stores": {
+    "kind": "sales-stores",
+    "month": "2026-12",
+    "workspaceReady": true,
+    "businessName": "Usaha Audit Updated",
+    "filters": {
+      "store": null,
+      "product": null
+    },
+    "summary": {
+      "documents": 0,
+      "units": 6,
+      "amount": 48000,
+      "products": 1,
+      "stores": 0,
+      "destroyed": 2,
+      "destroyedValue": 16000,
+      "paid": 0,
+      "outstanding": 0,
+      "statusCounts": {
+        "confirmed": 0,
+        "draft": 0,
+        "voided": 0
+      }
+    },
+    "rows": [
+      {
+        "id": "TOK-WS000002-000001",
+        "name": "Toko Audit",
+        "quantity": 6,
+        "amount": 48000,
+        "remaining": 0,
+        "returned": 1,
+        "destroyed": 2
+      }
+    ]
+  },
+  "/reports/analytics/sales-products": {
+    "kind": "sales-products",
+    "month": "2026-12",
+    "workspaceReady": true,
+    "businessName": "Usaha Audit Updated",
+    "filters": {
+      "store": null,
+      "product": null
+    },
+    "summary": {
+      "documents": 0,
+      "units": 6,
+      "amount": 48000,
+      "products": 1,
+      "stores": 0,
+      "destroyed": 2,
+      "destroyedValue": 16000,
+      "paid": 0,
+      "outstanding": 0,
+      "statusCounts": {
+        "confirmed": 0,
+        "draft": 0,
+        "voided": 0
+      }
+    },
+    "rows": [
+      {
+        "id": "PRD-WS000002-000001",
+        "name": "Produk Audit",
+        "quantity": 6,
+        "amount": 48000,
+        "unit": "pcs",
+        "remaining": 1,
+        "returned": 1,
+        "destroyed": 2
+      }
+    ]
+  },
+  "/reports/analytics/destroyed": {
+    "kind": "destroyed",
+    "month": "2026-12",
+    "workspaceReady": true,
+    "businessName": "Usaha Audit Updated",
+    "filters": {
+      "store": null,
+      "product": null
+    },
+    "summary": {
+      "documents": 0,
+      "units": 6,
+      "amount": 48000,
+      "products": 1,
+      "stores": 0,
+      "destroyed": 2,
+      "destroyedValue": 16000,
+      "paid": 0,
+      "outstanding": 0,
+      "statusCounts": {
+        "confirmed": 0,
+        "draft": 0,
+        "voided": 0
+      }
+    },
+    "rows": [
+      {
+        "id": "PRD-WS000002-000001:Rusak",
+        "name": "Produk Audit",
+        "quantity": 2,
+        "amount": 16000,
+        "unit": "pcs",
+        "remaining": 0,
+        "returned": 1,
+        "destroyed": 2,
+        "reason": "Rusak"
+      }
+    ]
+  },
+  "/reports/analytics/consignments": {
+    "kind": "consignments",
+    "month": "2026-12",
+    "workspaceReady": true,
+    "businessName": "Usaha Audit Updated",
+    "filters": {
+      "store": null,
+      "product": null
+    },
+    "summary": {
+      "documents": 1,
+      "units": 10,
+      "amount": 80000,
+      "products": 0,
+      "stores": 0,
+      "destroyed": 0,
+      "destroyedValue": 0,
+      "paid": 0,
+      "outstanding": 0,
+      "statusCounts": {
+        "confirmed": 1,
+        "draft": 0,
+        "voided": 0
+      }
+    },
+    "rows": [
+      {
+        "id": "confirmed",
+        "name": "confirmed",
+        "quantity": 10,
+        "amount": 80000
+      }
+    ]
+  },
+  "/reports/analytics/undelivered": {
+    "kind": "undelivered",
+    "month": "2026-12",
+    "workspaceReady": true,
+    "businessName": "Usaha Audit Updated",
+    "filters": {
+      "store": null,
+      "product": null
+    },
+    "summary": {
+      "documents": 0,
+      "units": 0,
+      "amount": 0,
+      "products": 0,
+      "stores": 0,
+      "destroyed": 0,
+      "destroyedValue": 0,
+      "paid": 0,
+      "outstanding": 0,
+      "statusCounts": {
+        "confirmed": 0,
+        "draft": 0,
+        "voided": 0
+      }
+    },
+    "rows": []
+  },
+  "/reports/analytics/low-stores": {
+    "kind": "low-stores",
+    "month": "2026-12",
+    "workspaceReady": true,
+    "businessName": "Usaha Audit Updated",
+    "filters": {
+      "store": null,
+      "product": null
+    },
+    "summary": {
+      "documents": 0,
+      "units": 6,
+      "amount": 48000,
+      "products": 1,
+      "stores": 0,
+      "destroyed": 2,
+      "destroyedValue": 16000,
+      "paid": 0,
+      "outstanding": 0,
+      "statusCounts": {
+        "confirmed": 0,
+        "draft": 0,
+        "voided": 0
+      }
+    },
+    "rows": [
+      {
+        "id": "TOK-WS000002-000001",
+        "name": "Toko Audit",
+        "quantity": 6,
+        "amount": 48000,
+        "remaining": 0,
+        "returned": 1,
+        "destroyed": 2
+      }
+    ]
+  },
+  "/reports/analytics/top-stores": {
+    "kind": "top-stores",
+    "month": "2026-12",
+    "workspaceReady": true,
+    "businessName": "Usaha Audit Updated",
+    "filters": {
+      "store": null,
+      "product": null
+    },
+    "summary": {
+      "documents": 0,
+      "units": 6,
+      "amount": 48000,
+      "products": 1,
+      "stores": 0,
+      "destroyed": 2,
+      "destroyedValue": 16000,
+      "paid": 0,
+      "outstanding": 0,
+      "statusCounts": {
+        "confirmed": 0,
+        "draft": 0,
+        "voided": 0
+      }
+    },
+    "rows": [
+      {
+        "id": "TOK-WS000002-000001",
+        "name": "Toko Audit",
+        "quantity": 6,
+        "amount": 48000,
+        "remaining": 0,
+        "returned": 1,
+        "destroyed": 2
+      }
+    ]
+  },
+  "/reports/analytics/receivables": {
+    "kind": "receivables",
+    "month": "2026-12",
+    "workspaceReady": true,
+    "businessName": "Usaha Audit Updated",
+    "filters": {
+      "store": null,
+      "product": null
+    },
+    "summary": {
+      "documents": 0,
+      "units": 0,
+      "amount": 48000,
+      "products": 0,
+      "stores": 0,
+      "destroyed": 0,
+      "destroyedValue": 0,
+      "paid": 0,
+      "outstanding": 48000,
+      "statusCounts": {
+        "confirmed": 0,
+        "draft": 0,
+        "voided": 0
+      }
+    },
+    "rows": [
+      {
+        "id": "TOK-WS000002-000001",
+        "name": "Toko Audit",
+        "quantity": 0,
+        "amount": 48000,
+        "paid": 0,
+        "outstanding": 48000
+      }
+    ]
+  },
+  "/stores": {
+    "items": [
+      {
+        "_id": "TOK-WS000002-000001",
+        "workspaceId": "WS-000002",
+        "name": "Toko Audit",
+        "picName": "PIC Audit",
+        "phone": "081234567890",
+        "addressText": "Bandung",
+        "status": "active",
+        "version": 2,
+        "notes": "Catatan Audit"
+      }
+    ]
+  },
+  "/products/PRD-WS000002-000001": {
+    "name": "Produk Audit Updated",
+    "sku": "AUD-1",
+    "unit": "pcs",
+    "productionDate": "2026-12-27T00:00:00.000Z",
+    "expiryDate": "2026-12-30T00:00:00.000Z",
+    "defaultShelfLifeDays": 3,
+    "baseReferencePrice": 9500,
+    "ownerAvailableQty": 91,
+    "status": "active",
+    "version": 5,
+    "_id": "PRD-WS000002-000001",
+    "workspaceId": "WS-000002",
+    "imageUrl": "5d88d1dc-6648-44cd-9434-10682560ee64.png"
+  },
+  "/consignments": {
+    "workspaceReady": true,
+    "items": [
+      {
+        "_id": "PTP-WS000002-000001",
+        "workspaceId": "WS-000002",
+        "documentNo": "PTP-WS000002-000001",
+        "storeId": "TOK-WS000002-000001",
+        "storeNameSnapshot": "Toko Audit",
+        "consignmentDate": "2026-12-29T00:00:00.000Z",
+        "status": "confirmed",
+        "notes": null,
+        "createdByUserId": "USR-000001",
+        "creationKey": "audit-consignment",
+        "creationRequestHash": "ffef8113733393d92c4479bae327e7551904dbd4cba83ec76894c11248f6d894",
+        "version": 2,
+        "receiptAddressSnapshot": "Alamat Audit",
+        "receiptFooterSnapshot": "Terima kasih",
+        "confirmedAt": "2026-12-29T08:12:47.435Z",
+        "updatedAt": "2026-12-29T08:12:47.435Z",
+        "operationKey": "consignment.confirm:PTP-WS000002-000001:audit-confirm",
+        "receiptNameSnapshot": "Struk Audit",
+        "receiptPhoneSnapshot": "081234567890",
+        "itemCount": 1,
+        "totalQty": 10,
+        "totalValue": 80000,
+        "firstItem": {
+          "productId": "PRD-WS000002-000001",
+          "productNameSnapshot": "Produk Audit",
+          "unitSnapshot": "pcs",
+          "qtyPlaced": 10,
+          "unitPriceSnapshot": 8000,
+          "hasPhoto": true
+        },
+        "nearestExpiry": "2026-12-30T00:00:00.000Z",
+        "items": [
+          {
+            "_id": "IPT-WS000002-000001",
+            "workspaceId": "WS-000002",
+            "consignmentId": "PTP-WS000002-000001",
+            "storeId": "TOK-WS000002-000001",
+            "productId": "PRD-WS000002-000001",
+            "productNameSnapshot": "Produk Audit",
+            "unitSnapshot": "pcs",
+            "qtyPlaced": 10,
+            "qtyRemainingAtStore": 1,
+            "unitPriceSnapshot": 8000,
+            "batchCode": null,
+            "productionDate": "2026-12-27T00:00:00.000Z",
+            "shelfLifeDaysSnapshot": 3,
+            "expiryDate": "2026-12-30T00:00:00.000Z",
+            "status": "active",
+            "version": 2,
+            "updatedAt": "2026-12-29T08:12:47.493Z"
+          }
+        ]
+      }
+    ],
+    "total": 1,
+    "page": 1,
+    "limit": 20,
+    "summary": {
+      "totalConsignments": 1,
+      "totalQty": 10,
+      "totalValue": 80000
+    }
+  },
+  "/consignments/PTP-WS000002-000001": {
+    "_id": "PTP-WS000002-000001",
+    "workspaceId": "WS-000002",
+    "documentNo": "PTP-WS000002-000001",
+    "storeId": "TOK-WS000002-000001",
+    "storeNameSnapshot": "Toko Audit",
+    "consignmentDate": "2026-12-29T00:00:00.000Z",
+    "status": "confirmed",
+    "notes": null,
+    "createdByUserId": "USR-000001",
+    "creationKey": "audit-consignment",
+    "creationRequestHash": "ffef8113733393d92c4479bae327e7551904dbd4cba83ec76894c11248f6d894",
+    "version": 2,
+    "receiptAddressSnapshot": "Alamat Audit",
+    "receiptFooterSnapshot": "Terima kasih",
+    "confirmedAt": "2026-12-29T08:12:47.435Z",
+    "updatedAt": "2026-12-29T08:12:47.435Z",
+    "operationKey": "consignment.confirm:PTP-WS000002-000001:audit-confirm",
+    "receiptNameSnapshot": "Struk Audit",
+    "receiptPhoneSnapshot": "081234567890",
+    "items": [
+      {
+        "_id": "IPT-WS000002-000001",
+        "workspaceId": "WS-000002",
+        "consignmentId": "PTP-WS000002-000001",
+        "storeId": "TOK-WS000002-000001",
+        "productId": "PRD-WS000002-000001",
+        "productNameSnapshot": "Produk Audit",
+        "unitSnapshot": "pcs",
+        "qtyPlaced": 10,
+        "qtyRemainingAtStore": 1,
+        "unitPriceSnapshot": 8000,
+        "batchCode": null,
+        "productionDate": "2026-12-27T00:00:00.000Z",
+        "shelfLifeDaysSnapshot": 3,
+        "expiryDate": "2026-12-30T00:00:00.000Z",
+        "status": "active",
+        "version": 2,
+        "updatedAt": "2026-12-29T08:12:47.493Z"
+      }
+    ]
+  },
+  "/consignments/PTP-WS000002-000001/receipt": {
+    "_id": "PTP-WS000002-000001",
+    "workspaceId": "WS-000002",
+    "documentNo": "PTP-WS000002-000001",
+    "storeId": "TOK-WS000002-000001",
+    "storeNameSnapshot": "Toko Audit",
+    "consignmentDate": "2026-12-29T00:00:00.000Z",
+    "status": "confirmed",
+    "notes": null,
+    "createdByUserId": "USR-000001",
+    "creationKey": "audit-consignment",
+    "creationRequestHash": "ffef8113733393d92c4479bae327e7551904dbd4cba83ec76894c11248f6d894",
+    "version": 2,
+    "receiptAddressSnapshot": "Alamat Audit",
+    "receiptFooterSnapshot": "Terima kasih",
+    "confirmedAt": "2026-12-29T08:12:47.435Z",
+    "updatedAt": "2026-12-29T08:12:47.435Z",
+    "operationKey": "consignment.confirm:PTP-WS000002-000001:audit-confirm",
+    "receiptNameSnapshot": "Struk Audit",
+    "receiptPhoneSnapshot": "081234567890",
+    "items": [
+      {
+        "_id": "IPT-WS000002-000001",
+        "workspaceId": "WS-000002",
+        "consignmentId": "PTP-WS000002-000001",
+        "storeId": "TOK-WS000002-000001",
+        "productId": "PRD-WS000002-000001",
+        "productNameSnapshot": "Produk Audit",
+        "unitSnapshot": "pcs",
+        "qtyPlaced": 10,
+        "qtyRemainingAtStore": 1,
+        "unitPriceSnapshot": 8000,
+        "batchCode": null,
+        "productionDate": "2026-12-27T00:00:00.000Z",
+        "shelfLifeDaysSnapshot": 3,
+        "expiryDate": "2026-12-30T00:00:00.000Z",
+        "status": "active",
+        "version": 2,
+        "updatedAt": "2026-12-29T08:12:47.493Z"
+      }
+    ],
+    "businessName": "Struk Audit",
+    "receiptPhone": "081234567890",
+    "receiptAddress": "Alamat Audit",
+    "receiptFooter": "Terima kasih",
+    "storeName": "Toko Audit",
+    "totalValue": 80000
+  },
+  "/consignments/options": {
+    "stores": [
+      {
+        "_id": "TOK-WS000002-000001",
+        "name": "Toko Audit",
+        "addressText": "Bandung"
+      }
+    ],
+    "products": [
+      {
+        "_id": "PRD-WS000002-000001",
+        "name": "Produk Audit Updated",
+        "unit": "pcs",
+        "ownerAvailableQty": 91,
+        "defaultShelfLifeDays": 3,
+        "productionDate": "2026-12-27T00:00:00.000Z",
+        "expiryDate": "2026-12-30T00:00:00.000Z",
+        "baseReferencePrice": 9500,
+        "hasPhoto": true,
+        "storePrice": null
+      }
+    ]
+  },
+  "/reports/dashboard": {
+    "month": "2026-12",
+    "businessName": "Usaha Audit Updated",
+    "workspaceReady": true,
+    "totalSales": 48000,
+    "soldUnits": 6,
+    "receivedAmount": 48000,
+    "previousSales": 0,
+    "growthPercent": null,
+    "outstanding": 0,
+    "consignedQty": 1,
+    "expiringBatchCount": 1,
+    "salesTrend": [
+      {
+        "amount": 48000,
+        "day": "2026-12-29"
+      }
+    ],
+    "activities": [
+      {
+        "type": "sale",
+        "title": "Penjualan #TGH-WS000002-000001",
+        "occurredAt": "2026-12-29T08:12:47.496Z",
+        "amount": 48000
+      },
+      {
+        "type": "consignment",
+        "title": "Titip Produk #PTP-WS000002-000001",
+        "occurredAt": "2026-12-29T08:12:47.435Z"
+      }
+    ]
+  },
+  "/reminders": {
+    "items": [
+      {
+        "id": "IPT-WS000002-000001",
+        "type": "expiry",
+        "storeId": "TOK-WS000002-000001",
+        "storeName": "Toko Audit",
+        "productName": "Produk Audit",
+        "quantity": 1,
+        "scheduledAt": "2026-12-30T00:00:00.000Z"
+      }
+    ]
+  },
+  "/subscriptions/current": {
+    "workspaceReady": true,
+    "plans": [],
+    "checkoutAvailable": false,
+    "subscription": null,
+    "invoices": []
+  },
+  "/workspaces/current": {
+    "workspace": {
+      "businessName": "Usaha Audit Updated",
+      "_id": "WS-000002",
+      "receiptProfile": {
+        "displayName": "Struk Audit",
+        "phone": "081234567890",
+        "address": "Alamat Audit",
+        "footerText": "Terima kasih"
+      },
+      "address": "Alamat Audit",
+      "businessType": ""
+    }
+  },
+  "/inspections/stores": {
+    "workspaceReady": true,
+    "items": [
+      {
+        "batches": 1,
+        "quantity": 1,
+        "id": "TOK-WS000002-000001",
+        "name": "Toko Audit"
+      }
+    ],
+    "total": 1,
+    "page": 1,
+    "limit": 20,
+    "today": "2026-12-29"
+  },
+  "/inspections/batches": {
+    "workspaceReady": true,
+    "items": [
+      {
+        "id": "IPT-WS000002-000001",
+        "storeId": "TOK-WS000002-000001",
+        "storeName": "Toko Audit",
+        "productId": "PRD-WS000002-000001",
+        "name": "Produk Audit",
+        "unit": "pcs",
+        "available": 1,
+        "unitPrice": 8000,
+        "expiryDate": "2026-12-30T00:00:00.000Z",
+        "productionDate": "2026-12-27T00:00:00.000Z",
+        "consignmentId": "PTP-WS000002-000001",
+        "version": 2
+      }
+    ],
+    "total": 1,
+    "page": 1,
+    "limit": 20,
+    "today": "2026-12-29"
+  },
+  "/inspections/batches/IPT-WS000002-000001": {
+    "id": "IPT-WS000002-000001",
+    "storeId": "TOK-WS000002-000001",
+    "storeName": "Toko Audit",
+    "productId": "PRD-WS000002-000001",
+    "name": "Produk Audit",
+    "unit": "pcs",
+    "available": 1,
+    "unitPrice": 8000,
+    "expiryDate": "2026-12-30T00:00:00.000Z",
+    "productionDate": "2026-12-27T00:00:00.000Z",
+    "consignmentId": "PTP-WS000002-000001",
+    "version": 2,
+    "today": "2026-12-29"
+  }
+}

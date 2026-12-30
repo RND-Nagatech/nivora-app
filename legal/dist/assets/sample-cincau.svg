@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="Contoh foto produk minuman cincau">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e8f5eb"/><stop offset="1" stop-color="#f9fbf4"/></linearGradient>
+    <linearGradient id="drink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#42a95b"/><stop offset=".55" stop-color="#157b3a"/><stop offset="1" stop-color="#084d2d"/></linearGradient>
+    <linearGradient id="cup" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff" stop-opacity=".65"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".52"/></linearGradient>
+  </defs>
+  <rect width="80" height="80" rx="13" fill="url(#bg)"/>
+  <ellipse cx="40" cy="70" rx="25" ry="4" fill="#b6d5bc" opacity=".5"/>
+  <path d="M27 21h27l-3 45c-.2 3-2.7 5-5.5 5h-10c-2.8 0-5.3-2-5.5-5z" fill="url(#drink)"/>
+  <path d="M27 21h27l-3 45c-.2 3-2.7 5-5.5 5h-10c-2.8 0-5.3-2-5.5-5z" fill="url(#cup)" stroke="#e1ece0" stroke-width="1.5"/>
+  <path d="M29 33h24M31 47h21" stroke="#7bd678" stroke-opacity=".45" stroke-width="2"/>
+  <path d="m33 39 5-3 4 4-4 4-5-1zm9 11 4-5 5 4-4 5zM35 56l4-4 4 4-3 5z" fill="#154e30" opacity=".78"/>
+  <path d="M43 10v17" stroke="#c4e4bc" stroke-width="2.5" stroke-linecap="round"/>
+  <ellipse cx="40.5" cy="22" rx="17.5" ry="3.8" fill="#f6f9f2" stroke="#cddfcd" stroke-width="1.4"/>
+  <path d="M27 22h27" stroke="#d5e5d5" stroke-width="1.6"/>
+</svg>

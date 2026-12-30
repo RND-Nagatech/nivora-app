@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "832372107372",
+    "project_id": "nivora-gia",
+    "storage_bucket": "nivora-gia.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:832372107372:android:5d4ca022e87b65bd26d049",
+        "android_client_info": {
+          "package_name": "id.giapp.nivora"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC1FSDboBApEH3jWenh9UuMdTKWbevZbog"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

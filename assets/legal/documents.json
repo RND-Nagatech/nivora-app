@@ -1,0 +1,94 @@
+{
+  "version": "v3",
+  "contact": {
+    "email": "helpdesk.nagatech@gmail.com",
+    "phone": "022 6375 9821",
+    "address": "Jl. Cilengkrang 1 No. 046, RT.03/RW.04 Palasari, Kec. Cibiru, Kota Bandung, Jawa Barat 40614"
+  },
+  "documents": [
+    {
+      "slug": "syarat-dan-ketentuan",
+      "title": "Syarat & Ketentuan",
+      "sections": [
+        {
+          "title": "Tentang NIVORA",
+          "body": "NIVORA membantu pemilik usaha mencatat penitipan barang, stok, pengecekan, dan tagihan toko. Pengguna bertanggung jawab atas data dan keputusan usahanya."
+        },
+        {
+          "title": "Akun dan keamanan",
+          "body": "Gunakan informasi yang benar dan jaga kerahasiaan password. Jangan membagikan akses tanpa izin. Hubungi dukungan jika akun diduga disalahgunakan."
+        },
+        {
+          "title": "Penggunaan layanan",
+          "body": "Gunakan layanan secara sah. Pastikan catatan barang, harga yang disepakati, dan pembayaran toko sesuai kondisi sebenarnya. Verifikasi catatan sebelum mengonfirmasi transaksi."
+        },
+        {
+          "title": "Biaya dan layanan",
+          "body": "Informasi paket dan biaya, jika tersedia, ditampilkan sebelum pembelian. Tagihan toko atas barang titipan merupakan catatan usaha yang terpisah dari biaya berlangganan layanan."
+        },
+        {
+          "title": "Perubahan dan penghentian",
+          "body": "Ketentuan dapat diperbarui ketika layanan berubah. Versi terbaru tersedia di halaman ini. Akun dan data usaha dapat dihapus dari Pengaturan > Profil Akun > Hapus Akun setelah verifikasi password. Untuk keluhan, hubungi dukungan."
+        }
+      ]
+    },
+    {
+      "slug": "kebijakan-privasi",
+      "title": "Kebijakan Privasi",
+      "sections": [
+        {
+          "title": "Data yang diproses",
+          "body": "Saat membuat akun, kami memproses nama, email, nomor HP jika diberikan, dan hash password. Kami juga menyimpan sesi login serta catatan persetujuan ketentuan. Data usaha yang Anda masukkan diproses untuk menyediakan fitur pengelolaan penitipan."
+        },
+        {
+          "title": "Tujuan penggunaan",
+          "body": "Data digunakan untuk membuat dan mengamankan akun, menyediakan layanan, serta membantu menangani permintaan dukungan. Hindari memasukkan data pribadi pihak lain yang tidak diperlukan."
+        },
+        {
+          "title": "Akses dan penyimpanan",
+          "body": "Akses dibatasi sesuai kebutuhan layanan. Di server, password dan token sesi disimpan sebagai hash. Jika Anda mengaktifkan Ingat saya, aplikasi menyimpan email atau nomor HP serta password login terakhir di penyimpanan aman perangkat agar form login terisi kembali setelah keluar. Mematikan Ingat saya menghapus data login tersimpan; setelah reset password, password lama tersimpan juga dihapus. Data server disimpan selama diperlukan untuk layanan dan kewajiban hukum yang berlaku."
+        },
+        {
+          "title": "Pihak lain",
+          "body": "Jika layanan diaktifkan, Firebase Cloud Storage dapat menyimpan foto produk dan Firebase Cloud Messaging memproses token perangkat untuk mengirim pemberitahuan. Izin notifikasi dapat dikelola melalui pengaturan aplikasi dan perangkat. Penyedia infrastruktur lain dapat memproses data sesuai kebutuhan operasional. Hubungi dukungan untuk informasi tambahan."
+        },
+        {
+          "title": "Hak dan permintaan",
+          "body": "Anda dapat menghubungi dukungan untuk meminta akses atau perbaikan data pribadi. Untuk menghapus akun dan data usaha dari database aktif, buka Pengaturan > Profil Akun > Hapus Akun di aplikasi dan verifikasi dengan password. Sesi login perangkat akan dicabut. Salinan cadangan server mengikuti kebijakan retensi cadangan yang harus ditetapkan dan diumumkan sebelum layanan dipublikasikan."
+        }
+      ]
+    },
+    {
+      "slug": "support",
+      "title": "Pusat Bantuan",
+      "sections": [
+        {
+          "title": "Hubungi dukungan NIVORA",
+          "body": "Kirim email atau hubungi nomor telepon di bawah untuk bantuan akun dan penggunaan layanan. Jelaskan masalah dan sertakan langkah yang memicunya. Jangan kirim password atau kode autentikasi."
+        },
+        {
+          "title": "Dokumen dan akun",
+          "body": "Baca Syarat & Ketentuan dan Kebijakan Privasi melalui tautan di halaman ini. Untuk menghapus akun secara langsung, buka Pengaturan > Profil Akun > Hapus Akun di aplikasi. Jika tidak dapat masuk, hubungi dukungan."
+        }
+      ]
+    },
+    {
+      "slug": "hapus-akun",
+      "title": "Hapus Akun",
+      "sections": [
+        {
+          "title": "Cara menghapus akun",
+          "body": "Masuk ke aplikasi NIVORA, buka Lainnya > Pengaturan > Profil Akun > Hapus Akun. Masukkan password akun dan konfirmasi penghapusan. Setelah berhasil, akun dan data usaha pada database aktif dihapus dan sesi login perangkat dicabut. Jika tidak dapat masuk, hubungi dukungan melalui email di bawah; jangan kirim password."
+        },
+        {
+          "title": "Data yang dihapus",
+          "body": "Penghapusan mencakup identitas akun, sesi, data usaha, mitra toko, produk dan foto lokal produk, penitipan, pengecekan, pembayaran, laporan tersimpan, pengingat, dan catatan terkait yang berada pada workspace akun. Katalog paket global dan counter kode sistem tidak memuat data akun dan tetap ada."
+        },
+        {
+          "title": "Retensi tambahan",
+          "body": "Penghapusan dari database aktif dilakukan saat permintaan berhasil. Periode retensi salinan cadangan server belum ditetapkan; kebijakan dan durasi cadangan harus diumumkan sebelum situs dan fitur ini dipublikasikan. Penyedia layanan eksternal dapat memiliki kebijakan retensi tersendiri."
+        }
+      ]
+    }
+  ]
+}
