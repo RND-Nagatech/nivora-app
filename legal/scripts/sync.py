@@ -1,4 +1,5 @@
 """Generate the legal website and bundled Flutter content from documents.json."""
+import hashlib
 import json
 from html import escape
 from pathlib import Path
@@ -7,6 +8,13 @@ root = Path(__file__).resolve().parents[1]
 flutter_project = root.parent if (root.parent / 'pubspec.yaml').is_file() else root.parent / 'flutter_apk'
 backend_project = flutter_project.parent / 'backend'
 data = json.loads((root / 'documents.json').read_text())
+
+# Cache-busting: query versi mengikuti isi file agar browser/CDN memuat
+# ulang CSS/JS hanya ketika file berubah, bukan selamanya memakai versi lama.
+def bust(path):
+    return hashlib.sha256((root / path).read_bytes()).hexdigest()[:8]
+
+styles_bust = bust('styles.css')
 descriptions = {
     'syarat-dan-ketentuan': 'Ketentuan penggunaan layanan dan tanggung jawab pengguna.',
     'kebijakan-privasi': 'Pelajari bagaimana data Anda diproses dan pilihan yang tersedia.',
@@ -33,7 +41,7 @@ def page(title, body, prefix, current=None):
 <title>{escape(title)} · NIVORA</title>
 <link rel="icon" type="image/png" sizes="32x32" href="{prefix}assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="{prefix}assets/favicon-64.png">
-<link rel="stylesheet" href="{prefix}styles.css">
+<link rel="stylesheet" href="{prefix}styles.css?v={styles_bust}">
 </head>
 <body id="top">
 <a class="skip" href="#content">Lewati ke konten</a>
@@ -87,6 +95,8 @@ for doc in data['documents']:
 # The marketing homepage is maintained separately from the generated legal pages.
 home = (root / 'templates/home.html').read_text()
 home = home.replace('{{SUPPORT_EMAIL}}', escape(data['contact']['email'], quote=True))
+home = home.replace('href="landing.css"', f'href="landing.css?v={bust("landing.css")}"')
+home = home.replace('src="site.js"', f'src="site.js?v={bust("site.js")}"')
 (root / 'index.html').write_text(home)
 (flutter_project / 'assets/legal/documents.json').write_text((root / 'documents.json').read_text())
 
