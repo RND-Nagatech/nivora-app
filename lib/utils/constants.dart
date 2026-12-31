@@ -2,7 +2,7 @@ abstract final class ApiConstants {
   static const prefix = '/api/v1';
   static const configuredBaseUrl = String.fromEnvironment(
     'API_BASE_URL',
-    defaultValue: 'http://192.168.31.125:3200',
+    defaultValue: 'https://nivora.gi-app.id',
   );
   static const healthLive = '/health/live';
   static const login = '/auth/login';
