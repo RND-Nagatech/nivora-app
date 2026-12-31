@@ -32,8 +32,10 @@ migrate_working_dir/
 .pub/
 /build/
 /coverage/
-/legal/dist/
-/legal/*.zip
+# Situs hasil build: demo web Flutter dan zip deploy tetap keluar dari Git,
+# halaman HTML/CSS/JS dan aset situs ikut di-commit agar bisa di-deploy manual.
+/legal/dist/flutter-demo/
+/legal/dist/*.zip
 
 # Symbolication related
 app.*.symbols

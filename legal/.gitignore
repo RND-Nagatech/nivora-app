@@ -1,5 +1,4 @@
 # Hasil build dan arsip deploy
-/dist/
 *.zip
 *.tar
 *.tar.gz
