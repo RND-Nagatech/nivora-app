@@ -15,6 +15,7 @@ abstract interface class PrinterRepository {
   Future<int> paperWidth();
   Future<void> setPaperWidth(int millimeters);
   Future<bool> requestPermissions();
+  Future<bool> bluetoothOn();
   Future<List<PrinterDevice>> bonded();
   Stream<PrinterDevice> scan();
   Future<PrinterDevice?> saved();

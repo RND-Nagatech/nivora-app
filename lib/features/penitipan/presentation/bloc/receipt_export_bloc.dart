@@ -1,3 +1,4 @@
+import '../../../printer/domain/thermal_payload.dart';
 import '../../../printer/domain/printer_repository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -34,14 +35,25 @@ class ReceiptExportBloc extends Bloc<ReceiptExportEvent, ReceiptExportState> {
         case ReceiptExportAction.share:
           await files.share(receipt);
         case ReceiptExportAction.bluetooth:
-          await files.printBluetooth(receipt);
-          message = 'Struk dikirim ke printer.';
+        case ReceiptExportAction.bluetoothText:
+          final result = await files.printBluetooth(
+            receipt,
+            textOnly: event.action == ReceiptExportAction.bluetoothText,
+          );
+          message = thermalSendMessage(result);
         case ReceiptExportAction.print:
           await files.print(receipt);
       }
       if (!emit.isDone) emit(ReceiptExportState(message: message));
     } on PrinterConnectionRequired {
-      if (!emit.isDone) emit(const ReceiptExportState(needsPrinter: true));
+      if (!emit.isDone) {
+        emit(
+          ReceiptExportState(
+            needsPrinter: true,
+            textOnly: event.action == ReceiptExportAction.bluetoothText,
+          ),
+        );
+      }
     } catch (error) {
       if (!emit.isDone) {
         emit(

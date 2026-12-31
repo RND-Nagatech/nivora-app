@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../shared/widgets/app_dialog.dart';
 import '../../../shared/widgets/app_system_ui.dart';
 import '../../../utils/color.dart';
 import '../../login/presentation/bloc/login_bloc.dart';
@@ -21,6 +22,33 @@ class _AccountDeletionPageState extends State<AccountDeletionPage> {
     password.dispose();
     super.dispose();
   }
+
+  Future<void> _confirmDelete(BuildContext context) => showAppDialog<void>(
+    context: context,
+    dismissible: true,
+    builder: (dialogContext) => AppDialog(
+      icon: Icons.delete_forever_outlined,
+      title: 'Hapus Akun Permanen?',
+      message:
+          'Semua data akun akan dihapus permanen dan tidak dapat dipulihkan: data usaha, produk beserta fotonya, foto toko, logo usaha, catatan penitipan, penjualan, penarikan, pembayaran, pengingat, dan laporan. Akses login di semua perangkat juga akan dicabut.',
+      actions: [
+        AppDialogAction(
+          label: 'Batal',
+          onPressed: () => Navigator.of(dialogContext).pop(),
+        ),
+        AppDialogAction(
+          label: 'Ya, Hapus Permanen',
+          destructive: true,
+          onPressed: () {
+            Navigator.of(dialogContext).pop();
+            context.read<AccountDeletionBloc>().add(
+              AccountDeletionSubmitted(password.text),
+            );
+          },
+        ),
+      ],
+    ),
+  );
 
   @override
   Widget build(BuildContext context) => AnnotatedRegion(
@@ -49,7 +77,7 @@ class _AccountDeletionPageState extends State<AccountDeletionPage> {
             ),
             const SizedBox(height: 12),
             const Text(
-              'Akun, sesi login, dan data usaha aktif akan dihapus. Tindakan ini tidak dapat dibatalkan. Masukkan password untuk melanjutkan.',
+              'Akun, sesi login, dan seluruh data usaha — termasuk produk beserta fotonya, foto toko, dan logo usaha — akan dihapus. Tindakan ini tidak dapat dibatalkan. Masukkan password untuk melanjutkan.',
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 24),
@@ -117,9 +145,7 @@ class _AccountDeletionPageState extends State<AccountDeletionPage> {
                       password.text.isEmpty ||
                       state.status == AccountDeletionStatus.submitting
                   ? null
-                  : () => context.read<AccountDeletionBloc>().add(
-                      AccountDeletionSubmitted(password.text),
-                    ),
+                  : () => _confirmDelete(context),
             ),
           ],
         ),

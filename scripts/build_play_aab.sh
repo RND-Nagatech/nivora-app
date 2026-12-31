@@ -3,6 +3,11 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
+if [[ $# -gt 1 || ( $# -eq 1 && "$1" != "--check" ) ]]; then
+  echo "Gunakan: $0 [--check]" >&2
+  exit 1
+fi
+
 if [[ -z "${NIVORA_API_BASE_URL:-}" ]]; then
   echo "Set NIVORA_API_BASE_URL ke origin HTTPS backend produksi sebelum build." >&2
   exit 1
@@ -43,6 +48,13 @@ if 'id.giapp.nivora' not in packages:
 if not Path('android/key.properties').exists() or not Path('android/nivora-upload.jks').exists():
     raise SystemExit('Upload keystore belum tersedia di android/.')
 PY
+
+if [[ "${1:-}" == "--check" ]]; then
+  echo "Konfigurasi rilis tersedia."
+  exit 0
+fi
+
+python3 scripts/app_version.py sync
 
 flutter build appbundle --release --dart-define="API_BASE_URL=$NIVORA_API_BASE_URL"
 

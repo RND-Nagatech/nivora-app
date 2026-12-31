@@ -10,6 +10,7 @@ import '../../../shared/widgets/app_scroll_aware_header.dart';
 import '../../../shared/widgets/app_system_ui.dart';
 import '../../../utils/color.dart';
 import '../../../utils/app_assets.dart';
+import '../../../utils/media_limits.dart';
 import '../../../shared/widgets/app_dialog.dart';
 import '../../more/presentation/widgets/more_components.dart';
 import '../domain/store.dart';
@@ -435,8 +436,8 @@ class _StoreFormPageState extends State<StoreFormPage> {
       if (selected == null) return;
       final extension = selected.name.toLowerCase().split('.').last;
       if (!['jpg', 'jpeg', 'png'].contains(extension) ||
-          await selected.length() > 5 * 1024 * 1024) {
-        _notice('Pilih foto JPG/PNG maksimal 5 MB.');
+          await selected.length() > maxMediaBytes(kDefaultMaxMediaMb)) {
+        _notice('Pilih foto JPG/PNG maksimal $kDefaultMaxMediaMb MB.');
         return;
       }
       final bytes = await selected.readAsBytes();
@@ -541,9 +542,9 @@ class _StoreFormPageState extends State<StoreFormPage> {
                   'Foto Toko (Opsional)',
                   style: TextStyle(fontWeight: FontWeight.w700),
                 ),
-                const Text(
-                  'JPG atau PNG, maksimal 5 MB',
-                  style: TextStyle(color: AppColors.muted, fontSize: 13),
+                Text(
+                  'JPG atau PNG, maksimal $kDefaultMaxMediaMb MB',
+                  style: const TextStyle(color: AppColors.muted, fontSize: 13),
                 ),
                 TextButton(
                   onPressed: _pickPhoto,

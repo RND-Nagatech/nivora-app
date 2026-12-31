@@ -5,7 +5,7 @@ import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
 
 import '../../../penitipan/domain/entities/receipt_format.dart';
-import '../../../printer/domain/escpos_logo.dart';
+import '../../../printer/domain/thermal_payload.dart';
 import '../../../printer/domain/printer_repository.dart';
 import '../../domain/inspection.dart';
 import '../../domain/repositories/inspection_receipt_files.dart';
@@ -16,7 +16,10 @@ class PdfInspectionReceiptFiles implements InspectionReceiptFiles {
   const PdfInspectionReceiptFiles(this.printer);
 
   @override
-  Future<void> printBluetooth(InspectionReceipt receipt) async {
+  Future<ThermalSendResult> printBluetooth(
+    InspectionReceipt receipt, {
+    bool textOnly = false,
+  }) async {
     if (printer.connected == null) {
       throw const PrinterConnectionRequired();
     }
@@ -24,28 +27,17 @@ class PdfInspectionReceiptFiles implements InspectionReceiptFiles {
       throw StateError('Izinkan akses Bluetooth untuk mencetak.');
     }
     final paper = await printer.paperWidth();
-    // Urutan: init dulu, lalu logo raster, lalu teks tanpa init kedua.
-    // ESC @ di tengah aliran membatalkan buffer printer sehingga seluruh
-    // kiriman diabaikan. Bila raster gagal, kirim teks saja.
-    List<int> payload;
-    try {
-      final logo = receipt.logo != null
-          ? await escPosLogo(receipt.logo!)
-          : const <int>[];
-      payload = [
-        27,
-        64,
-        if (logo.isNotEmpty) ...[...logo, 10, 10],
-        ...InspectionThermalReceipt.encode(
-          receipt,
-          paperWidth: paper,
-          init: false,
-        ),
-      ];
-    } catch (_) {
-      payload = InspectionThermalReceipt.encode(receipt, paperWidth: paper);
-    }
-    await printer.write(payload);
+    final payload = await thermalPayload(
+      logo: receipt.logo,
+      textOnly: textOnly,
+      text: () => InspectionThermalReceipt.encode(
+        receipt,
+        paperWidth: paper,
+        init: false,
+      ),
+    );
+    await printer.write(payload.bytes);
+    return payload.result;
   }
 
   String _filename(InspectionReceipt receipt) {

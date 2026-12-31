@@ -32,6 +32,8 @@ migrate_working_dir/
 .pub/
 /build/
 /coverage/
+/legal/dist/
+/legal/*.zip
 
 # Symbolication related
 app.*.symbols

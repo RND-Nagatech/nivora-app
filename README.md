@@ -2,7 +2,7 @@
 
 Project mobile Android/iOS sesuai [acuan Flutter](../README_FLUTTER.md), [DESIGN](../docs/DESIGN.md) dan keputusan Bloc pada DEC-022. Nama folder yang dipakai adalah `flutter_apk/` sesuai instruksi pengguna terbaru.
 
-Landing pemasaran memuat Flutter web dari `lib/demo/main_demo.dart`. Entry ini memakai UI aplikasi asli dengan `DemoApiClient` dan printer kosong agar data simulasi tetap lokal di browser. Jalankan `python3 legal/scripts/build.py` dari root repository untuk membangun situs beserta demo. APK/AAB tetap memakai `lib/main.dart`.
+Landing pemasaran memuat Flutter web dari `lib/demo/main_demo.dart`. Entry ini memakai UI aplikasi asli dengan `DemoApiClient` dan printer kosong agar data simulasi tetap lokal di browser. Jalankan `python3 legal/scripts/build.py` dari folder `flutter_apk/` untuk membangun situs beserta demo. APK/AAB tetap memakai `lib/main.dart`.
 
 ## Isi foundation
 
@@ -123,6 +123,8 @@ Header, body request/response, token, password dan pesan error mentah tidak dice
 - Firebase Android/iOS telah diregistrasi pada project `nivora-gia`. Base URL produksi dan URL legal/support publik masih perlu dipastikan; metode pembayaran langganan juga perlu ditinjau terhadap kebijakan Play. Jangan menyalin credential NALARA atau menaruh secret dalam dart-define/asset.
 
 Panduan build dan gerbang publikasi ada di [persiapan Google Play](../docs/PLAY_RELEASE.md). Setelah URL backend HTTPS produksi tersedia, jalankan dari folder ini:
+
+Untuk memilih kenaikan versi Major, Minor, atau Patch secara interaktif dan membuat AAB, gunakan [panduan release AAB](scripts/RELEASE_AAB.md) dan jalankan `./scripts/release_aab.sh`.
 
 ```sh
 NIVORA_API_BASE_URL=https://domain-api-produksi.example ./scripts/build_play_aab.sh

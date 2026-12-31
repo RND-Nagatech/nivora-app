@@ -1,5 +1,7 @@
 import 'dart:typed_data';
 
+import '../../../utils/media_limits.dart';
+
 class BusinessProfile {
   final String id;
   final String name;
@@ -10,6 +12,7 @@ class BusinessProfile {
   final String receiptAddress;
   final String receiptFooter;
   final String? logoImage;
+  final int maxMediaMb;
   const BusinessProfile({
     required this.id,
     required this.name,
@@ -20,6 +23,7 @@ class BusinessProfile {
     required this.receiptAddress,
     required this.receiptFooter,
     this.logoImage,
+    this.maxMediaMb = kDefaultMaxMediaMb,
   });
 }
 

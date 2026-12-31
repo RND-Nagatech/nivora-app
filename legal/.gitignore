@@ -1,0 +1,28 @@
+# Hasil build dan arsip deploy
+/dist/
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+
+# Cache dan konfigurasi lokal
+__pycache__/
+*.py[cod]
+.netlify/
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+
+# Kredensial dan kunci privat
+*service-account*.json
+*service_account*.json
+*firebase-adminsdk*.json
+credentials*.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore

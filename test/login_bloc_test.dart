@@ -17,6 +17,7 @@ class FakeRepository implements LoginRepository {
   int calls = 0;
   bool prepared = false;
   Future<LoginEntry> Function()? onLogin;
+  Future<LoginEntry?> Function()? onRestore;
   Future<RememberedLogin?> Function()? onRemembered;
   bool logoutFails = false;
   @override
@@ -27,11 +28,7 @@ class FakeRepository implements LoginRepository {
 
   @override
   Future<LoginEntry?> restore() async =>
-      throw StateError('Do not auto restore');
-  @override
-  Future<void> prepareForLogin() async {
-    prepared = true;
-  }
+      onRestore == null ? null : await onRestore!();
 
   @override
   Future<RememberedLogin?> readRememberedLogin() async =>
@@ -54,7 +51,7 @@ class FakeRepository implements LoginRepository {
 }
 
 void main() {
-  test('opening Login stays on the form even with a stored session', () async {
+  test('opening Login without a stored session stays on the form', () async {
     final repository = FakeRepository();
     final bloc = LoginBloc(repository, SubmitLogin(repository));
     addTearDown(bloc.close);
@@ -63,7 +60,79 @@ void main() {
     );
     bloc.add(const LoginStarted());
     final state = await idle;
-    expect(repository.prepared, true);
+    expect(state.authenticated, false);
+    expect(state.entry, isNull);
+  });
+  test(
+    'opening the app with a valid stored session restores directly to home',
+    () async {
+      final repository = FakeRepository()..onRestore = () async => entry;
+      final bloc = LoginBloc(repository, SubmitLogin(repository));
+      addTearDown(bloc.close);
+      final ready = bloc.stream.firstWhere(
+        (state) => state.status == LoginStatus.ready,
+      );
+      bloc.add(const LoginStarted());
+      final state = await ready;
+      expect(state.authenticated, true);
+      expect(state.entry, entry);
+    },
+  );
+  test(
+    'opening the app with an expired session lands on the idle form',
+    () async {
+      final repository = FakeRepository()..onRestore = () async => null;
+      final bloc = LoginBloc(repository, SubmitLogin(repository));
+      addTearDown(bloc.close);
+      final idle = bloc.stream.firstWhere(
+        (state) => state.status == LoginStatus.idle,
+      );
+      bloc.add(const LoginStarted());
+      expect((await idle).authenticated, false);
+    },
+  );
+  test(
+    'restore network failure shows a message and keeps the form usable',
+    () async {
+      final repository = FakeRepository()
+        ..onRestore = () async => throw const AppFailure(
+          'Layanan tidak dapat dihubungi. Periksa koneksi Anda.',
+          code: 'NETWORK_ERROR',
+        );
+      final bloc = LoginBloc(repository, SubmitLogin(repository));
+      addTearDown(bloc.close);
+      final failed = bloc.stream.firstWhere(
+        (state) => state.status == LoginStatus.failure,
+      );
+      bloc.add(const LoginStarted());
+      final state = await failed;
+      expect(
+        state.error,
+        'Layanan tidak dapat dihubungi. Periksa koneksi Anda.',
+      );
+      expect(state.authenticated, false);
+      expect(state.busy, false);
+    },
+  );
+  test('server session limit rejection is shown on the form', () async {
+    final repository = FakeRepository()
+      ..onLogin = () async => throw const AppFailure(
+        'Batas perangkat paket tercapai.',
+        code: 'SESSION_LIMIT_REACHED',
+      );
+    final bloc = LoginBloc(repository, SubmitLogin(repository));
+    addTearDown(bloc.close);
+    final failed = bloc.stream.firstWhere(
+      (state) => state.status == LoginStatus.failure,
+    );
+    bloc.add(
+      const LoginSubmitted(
+        identifier: 'owner@example.test',
+        password: 'password',
+      ),
+    );
+    final state = await failed;
+    expect(state.error, 'Batas perangkat paket tercapai.');
     expect(state.authenticated, false);
   });
   test('invalid form cannot call the login repository', () async {

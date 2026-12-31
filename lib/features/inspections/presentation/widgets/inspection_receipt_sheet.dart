@@ -28,8 +28,10 @@ class InspectionReceiptSheet extends StatelessWidget {
         );
         if (context.mounted && connected == true && !bloc.isClosed) {
           bloc.add(
-            const InspectionReceiptExportRequested(
-              InspectionReceiptExportAction.bluetooth,
+            InspectionReceiptExportRequested(
+              state.textOnly
+                  ? InspectionReceiptExportAction.bluetoothText
+                  : InspectionReceiptExportAction.bluetooth,
             ),
           );
         }
@@ -118,6 +120,16 @@ class InspectionReceiptSheet extends StatelessWidget {
                       ),
                     ),
                   ],
+                ),
+                TextButton(
+                  onPressed: state.busy
+                      ? null
+                      : () => context.read<InspectionReceiptExportBloc>().add(
+                          const InspectionReceiptExportRequested(
+                            InspectionReceiptExportAction.bluetoothText,
+                          ),
+                        ),
+                  child: const Text('Print teks saja'),
                 ),
                 if (state.message != null)
                   Padding(

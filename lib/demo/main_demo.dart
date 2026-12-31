@@ -93,8 +93,6 @@ class _DemoLoginRepository implements LoginRepository {
   @override
   Future<LoginEntry?> restore() async => entry;
   @override
-  Future<void> prepareForLogin() async {}
-  @override
   Future<void> logout() async {}
   @override
   Future<void> clearDeletedAccount() async {}

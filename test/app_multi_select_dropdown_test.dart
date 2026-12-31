@@ -15,14 +15,16 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
-        home: Scaffold(
-          body: AppMultiSelectDropdown<String>(
-            items: labels.keys.toList(),
-            selected: selected,
-            label: (id) => labels[id]!,
-            title: 'Pilih Toko',
-            searchHint: 'Cari nama toko...',
-            onChanged: (value) => selected = value,
+        home: StatefulBuilder(
+          builder: (context, setState) => Scaffold(
+            body: AppMultiSelectDropdown<String>(
+              items: labels.keys.toList(),
+              selected: selected,
+              label: (id) => labels[id]!,
+              title: 'Pilih Toko',
+              searchHint: 'Cari nama toko...',
+              onChanged: (value) => setState(() => selected = value),
+            ),
           ),
         ),
       ),

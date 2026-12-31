@@ -22,7 +22,13 @@ class ConsignmentReceiptSheet extends StatelessWidget {
           '/more/printer?returnToReceipt=1',
         );
         if (context.mounted && connected == true && !bloc.isClosed) {
-          bloc.add(const ReceiptExportRequested(ReceiptExportAction.bluetooth));
+          bloc.add(
+            ReceiptExportRequested(
+              state.textOnly
+                  ? ReceiptExportAction.bluetoothText
+                  : ReceiptExportAction.bluetooth,
+            ),
+          );
         }
       },
       builder: (context, state) => SafeArea(
@@ -105,6 +111,16 @@ class ConsignmentReceiptSheet extends StatelessWidget {
                       ),
                     ),
                   ],
+                ),
+                TextButton(
+                  onPressed: state.busy
+                      ? null
+                      : () => context.read<ReceiptExportBloc>().add(
+                          const ReceiptExportRequested(
+                            ReceiptExportAction.bluetoothText,
+                          ),
+                        ),
+                  child: const Text('Print teks saja'),
                 ),
                 if (state.message != null)
                   Padding(

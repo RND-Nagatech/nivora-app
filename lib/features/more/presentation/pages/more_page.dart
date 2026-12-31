@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../shared/widgets/app_system_ui.dart';
 import '../../../../shared/widgets/app_scroll_aware_header.dart';
 import '../../../../utils/app_assets.dart';
+import '../../../../utils/app_version.dart';
 import '../../../../utils/color.dart';
 import '../../../business/domain/business_profile.dart';
 import '../widgets/more_components.dart';
@@ -484,6 +485,12 @@ class MoreSettingsPage extends StatelessWidget {
               color: AppColors.menuBlue,
               onTap: () => context.push('/more/support'),
             ),
+            MoreMenuTile(
+              icon: Icons.help_center_outlined,
+              title: 'Pertanyaan Umum (FAQ)',
+              color: AppColors.menuPurple,
+              onTap: () => context.push('/more/faq'),
+            ),
           ],
         ),
         const SizedBox(height: 22),
@@ -683,6 +690,14 @@ class MoreAboutPage extends StatelessWidget {
                                 letterSpacing: 1.2,
                               ),
                             ),
+                            const SizedBox(height: 5),
+                            const Text(
+                              'Versi $appVersion',
+                              style: TextStyle(
+                                color: Color(0xFF66696D),
+                                fontSize: 12,
+                              ),
+                            ),
                           ],
                         ),
                       ),
@@ -724,6 +739,12 @@ class MoreAboutPage extends StatelessWidget {
                           title: 'Pusat Bantuan',
                           color: AppColors.menuBlue,
                           onTap: () => context.push('/more/support'),
+                        ),
+                        MoreMenuTile(
+                          icon: Icons.help_center_outlined,
+                          title: 'Pertanyaan Umum (FAQ)',
+                          color: AppColors.menuPurple,
+                          onTap: () => context.push('/more/faq'),
                         ),
                         MoreMenuTile(
                           icon: Icons.delete_outline,

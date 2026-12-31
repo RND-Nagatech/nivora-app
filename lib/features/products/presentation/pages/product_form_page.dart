@@ -11,6 +11,7 @@ import '../../../../shared/widgets/app_search_dropdown.dart';
 import '../../../../shared/widgets/app_system_ui.dart';
 import '../../../../shared/widgets/rupiah_text_field.dart';
 import '../../../../utils/color.dart';
+import '../../../../utils/media_limits.dart';
 import '../../../../utils/currency_input.dart';
 import '../../domain/entities/product.dart';
 import '../../domain/repositories/products_repository.dart';
@@ -75,8 +76,8 @@ class _ProductFormPageState extends State<ProductFormPage> {
       if (selected == null) return;
       final extension = selected.name.toLowerCase().split('.').last;
       if (!['jpg', 'jpeg', 'png'].contains(extension) ||
-          await selected.length() > 5 * 1024 * 1024) {
-        _notice('Pilih foto JPG/PNG maksimal 5 MB.');
+          await selected.length() > maxMediaBytes(kDefaultMaxMediaMb)) {
+        _notice('Pilih foto JPG/PNG maksimal $kDefaultMaxMediaMb MB.');
         return;
       }
       final bytes = await selected.readAsBytes();
@@ -302,9 +303,9 @@ class _ProductFormPageState extends State<ProductFormPage> {
                             ),
                           ),
                         ),
-                        const Center(
+                        Center(
                           child: Text(
-                            'Unggah foto produk (jpg, png, maks. 5 MB)',
+                            'Unggah foto produk (jpg, png, maks. $kDefaultMaxMediaMb MB)',
                             style: TextStyle(
                               color: Color(0xFF66696D),
                               fontSize: 12,

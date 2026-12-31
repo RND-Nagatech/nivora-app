@@ -31,6 +31,7 @@ class BluetoothPrinterRepository implements PrinterRepository {
   PrinterDevice? _connected;
   QualifiedCharacteristic? _characteristic;
   bool _withResponse = true;
+  bool _writing = false;
   final _changes = StreamController<PrinterDevice?>.broadcast();
 
   @override
@@ -47,6 +48,20 @@ class BluetoothPrinterRepository implements PrinterRepository {
       return await _channel.invokeMethod<bool>('permissions') ?? false;
     }
     return Platform.isIOS;
+  }
+
+  @override
+  Future<bool> bluetoothOn() async {
+    try {
+      final status = await ble.statusStream.first.timeout(
+        const Duration(seconds: 3),
+      );
+      return status != BleStatus.poweredOff;
+    } catch (_) {
+      // Status tidak diketahui; biarkan scan/connect mencoba dan
+      // menyampaikan error-nya sendiri.
+      return true;
+    }
   }
 
   @override
@@ -224,31 +239,46 @@ class BluetoothPrinterRepository implements PrinterRepository {
   Future<void> write(List<int> bytes) async {
     final device = _connected;
     if (device == null) throw StateError('Printer belum terhubung.');
-    if (device.transport == PrinterTransport.classic) {
-      try {
+    if (_writing) throw StateError('Pengiriman struk masih berlangsung.');
+    _writing = true;
+    try {
+      if (device.transport == PrinterTransport.classic) {
         await _channel.invokeMethod<void>('write', Uint8List.fromList(bytes));
-      } catch (_) {
-        await disconnect();
-        rethrow;
+        return;
       }
-      return;
-    }
-    final characteristic = _characteristic;
-    if (characteristic == null) throw StateError('Koneksi printer terputus.');
-    for (var i = 0; i < bytes.length; i += 20) {
-      final chunk = bytes.sublist(
-        i,
-        i + 20 < bytes.length ? i + 20 : bytes.length,
-      );
-      if (_withResponse) {
-        await ble.writeCharacteristicWithResponse(characteristic, value: chunk);
-      } else {
-        await ble.writeCharacteristicWithoutResponse(
-          characteristic,
-          value: chunk,
+      final characteristic = _characteristic;
+      if (characteristic == null) throw StateError('Koneksi printer terputus.');
+      for (var i = 0; i < bytes.length; i += 20) {
+        final chunk = bytes.sublist(
+          i,
+          i + 20 < bytes.length ? i + 20 : bytes.length,
         );
-        await Future<void>.delayed(const Duration(milliseconds: 30));
+        if (_withResponse) {
+          await ble.writeCharacteristicWithResponse(
+            characteristic,
+            value: chunk,
+          );
+        } else {
+          await ble.writeCharacteristicWithoutResponse(
+            characteristic,
+            value: chunk,
+          );
+          await Future<void>.delayed(const Duration(milliseconds: 30));
+        }
       }
+    } catch (_) {
+      // A partial write may already have reached the printer. Never resend it
+      // automatically, since that could duplicate a receipt.
+      try {
+        await disconnect();
+      } catch (_) {
+        // Preserve the original failure if closing the transport also fails.
+      }
+      throw StateError(
+        'Pengiriman terputus. Periksa hasil printer sebelum mencoba lagi.',
+      );
+    } finally {
+      _writing = false;
     }
   }
 }

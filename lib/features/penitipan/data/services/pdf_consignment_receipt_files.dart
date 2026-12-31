@@ -1,4 +1,4 @@
-import '../../../printer/domain/escpos_logo.dart';
+import '../../../printer/domain/thermal_payload.dart';
 import '../../../printer/domain/printer_repository.dart';
 import 'thermal_receipt.dart';
 import 'package:file_saver/file_saver.dart';
@@ -16,7 +16,10 @@ class PdfConsignmentReceiptFiles implements ConsignmentReceiptFiles {
   const PdfConsignmentReceiptFiles(this.printer);
 
   @override
-  Future<void> printBluetooth(ConsignmentReceipt receipt) async {
+  Future<ThermalSendResult> printBluetooth(
+    ConsignmentReceipt receipt, {
+    bool textOnly = false,
+  }) async {
     if (printer.connected == null) {
       throw const PrinterConnectionRequired();
     }
@@ -24,24 +27,14 @@ class PdfConsignmentReceiptFiles implements ConsignmentReceiptFiles {
       throw StateError('Izinkan akses Bluetooth untuk mencetak.');
     }
     final paper = await printer.paperWidth();
-    // Urutan: init dulu, lalu logo raster, lalu teks tanpa init kedua.
-    // ESC @ di tengah aliran membatalkan buffer printer sehingga seluruh
-    // kiriman diabaikan. Bila raster gagal, kirim teks saja.
-    List<int> payload;
-    try {
-      final logo = receipt.logo != null
-          ? await escPosLogo(receipt.logo!)
-          : const <int>[];
-      payload = [
-        27,
-        64,
-        if (logo.isNotEmpty) ...[...logo, 10, 10],
-        ...ThermalReceipt.encode(receipt, paperWidth: paper, init: false),
-      ];
-    } catch (_) {
-      payload = ThermalReceipt.encode(receipt, paperWidth: paper);
-    }
-    await printer.write(payload);
+    final payload = await thermalPayload(
+      logo: receipt.logo,
+      textOnly: textOnly,
+      text: () =>
+          ThermalReceipt.encode(receipt, paperWidth: paper, init: false),
+    );
+    await printer.write(payload.bytes);
+    return payload.result;
   }
 
   String _filename(ConsignmentReceipt receipt) {

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../shared/widgets/app_dialog.dart';
 import '../../../../shared/widgets/app_empty_state.dart';
 import '../../../../utils/app_assets.dart';
 import '../../../../utils/color.dart';
@@ -19,6 +20,25 @@ class PrinterPage extends StatelessWidget {
       listener: (context, state) {
         if (returnToReceipt && state.connected != null && !state.busy) {
           Navigator.of(context).pop(true);
+          return;
+        }
+        if (state.bluetoothOff) {
+          showAppDialog<void>(
+            context: context,
+            builder: (dialogContext) => AppDialog(
+              icon: Icons.bluetooth_disabled,
+              title: 'Bluetooth Belum Aktif',
+              message:
+                  'Nyalakan Bluetooth di pengaturan perangkat, lalu coba lagi mencari atau menghubungkan printer.',
+              actions: [
+                AppDialogAction(
+                  label: 'Mengerti',
+                  primary: true,
+                  onPressed: () => Navigator.of(dialogContext).pop(),
+                ),
+              ],
+            ),
+          );
           return;
         }
         if (state.message != null) {

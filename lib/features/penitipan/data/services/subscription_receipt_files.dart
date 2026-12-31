@@ -1,3 +1,4 @@
+import '../../../printer/domain/thermal_payload.dart';
 import '../../../subscriptions/data/subscription_feature_access.dart';
 import '../../domain/entities/consignment.dart';
 import '../../domain/repositories/consignment_receipt_files.dart';
@@ -19,9 +20,12 @@ class SubscriptionReceiptFiles implements ConsignmentReceiptFiles {
   }
 
   @override
-  Future<void> printBluetooth(ConsignmentReceipt receipt) async {
+  Future<ThermalSendResult> printBluetooth(
+    ConsignmentReceipt receipt, {
+    bool textOnly = false,
+  }) async {
     await access.require('printing');
-    await files.printBluetooth(receipt);
+    return files.printBluetooth(receipt, textOnly: textOnly);
   }
 
   @override

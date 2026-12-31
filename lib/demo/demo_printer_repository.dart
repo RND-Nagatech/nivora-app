@@ -18,6 +18,9 @@ class DemoPrinterRepository implements PrinterRepository {
   Future<bool> requestPermissions() async => false;
 
   @override
+  Future<bool> bluetoothOn() async => true;
+
+  @override
   Future<List<PrinterDevice>> bonded() async => [];
 
   @override

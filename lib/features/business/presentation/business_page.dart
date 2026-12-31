@@ -5,6 +5,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import '../../../utils/color.dart';
+import '../../../utils/media_limits.dart';
+import '../../../shared/errors/app_failure.dart';
 import '../../more/presentation/widgets/more_components.dart';
 import '../../subscriptions/data/subscription_feature_access.dart';
 import '../domain/business_profile.dart';
@@ -31,6 +33,14 @@ class _BusinessPageState extends State<BusinessPage> {
   Uint8List? logo;
   String? logoName;
   bool removeLogo = false;
+  bool logoChangePending = false;
+  late Future<void> logoAccess;
+
+  @override
+  void initState() {
+    super.initState();
+    logoAccess = widget.access.require('workspaceLogo');
+  }
 
   @override
   void dispose() {
@@ -47,7 +57,19 @@ class _BusinessPageState extends State<BusinessPage> {
     ).showSnackBar(SnackBar(content: Text(message)));
   }
 
+  void _refreshLogoAccess() {
+    if (!mounted) return;
+    setState(() => logoAccess = widget.access.require('workspaceLogo'));
+  }
+
+  Future<void> _openSubscription() async {
+    await context.push('/more/subscription');
+    _refreshLogoAccess();
+  }
+
   Future<void> _pickLogo() async {
+    final bloc = context.read<BusinessBloc>();
+    final maxMb = bloc.state.profile?.maxMediaMb ?? kDefaultMaxMediaMb;
     try {
       final selected = await ImagePicker().pickImage(
         source: ImageSource.gallery,
@@ -55,25 +77,27 @@ class _BusinessPageState extends State<BusinessPage> {
       );
       if (selected == null) return;
       final extension = selected.name.toLowerCase().split('.').last;
-      if (!['jpg', 'jpeg', 'png'].contains(extension) ||
-          await selected.length() > 5 * 1024 * 1024) {
-        _notice('Pilih logo JPG/PNG maksimal 5 MB.');
+      final invalid =
+          !['jpg', 'jpeg', 'png'].contains(extension) ||
+          await selected.length() > maxMediaBytes(maxMb);
+      if (!mounted) return;
+      if (invalid) {
+        _notice('Pilih logo JPG/PNG maksimal $maxMb MB.');
         return;
       }
       final bytes = await selected.readAsBytes();
+      if (!mounted) return;
       if (bytes.isEmpty) {
         _notice('Logo tidak dapat dibaca.');
         return;
       }
-      if (!mounted) return;
       setState(() {
         logo = bytes;
         logoName = selected.name;
         removeLogo = false;
+        logoChangePending = true;
       });
-      context.read<BusinessBloc>().add(
-        BusinessLogoUploaded(bytes, selected.name),
-      );
+      bloc.add(BusinessLogoUploaded(bytes, selected.name));
     } catch (_) {
       _notice('Logo belum dapat dipilih. Coba lagi.');
     }
@@ -85,6 +109,7 @@ class _BusinessPageState extends State<BusinessPage> {
       logo = null;
       logoName = null;
       removeLogo = true;
+      logoChangePending = true;
     });
     context.read<BusinessBloc>().add(const BusinessLogoRemoved());
   }
@@ -125,6 +150,19 @@ class _BusinessPageState extends State<BusinessPage> {
     BuildContext context,
   ) => BlocConsumer<BusinessBloc, BusinessState>(
     listener: (context, state) {
+      if (logoChangePending &&
+          !state.logoBusy &&
+          (state.status == BusinessStatus.ready ||
+              state.status == BusinessStatus.failure)) {
+        setState(() {
+          logoChangePending = false;
+          if (state.status == BusinessStatus.failure) {
+            logo = null;
+            logoName = null;
+            removeLogo = false;
+          }
+        });
+      }
       if (!filled && state.profile != null) {
         name.text = state.profile!.name;
         type.text = state.profile!.type;
@@ -175,11 +213,47 @@ class _BusinessPageState extends State<BusinessPage> {
           : ListView(
               padding: const EdgeInsets.all(20),
               children: [
-                FutureBuilder<bool>(
-                  future: widget.access.can('workspaceLogo'),
+                FutureBuilder<void>(
+                  future: logoAccess,
                   builder: (context, snapshot) {
-                    if (snapshot.data != true) {
-                      return const SizedBox.shrink();
+                    if (snapshot.connectionState != ConnectionState.done) {
+                      return const Padding(
+                        padding: EdgeInsets.only(bottom: 18),
+                        child: Center(child: CircularProgressIndicator()),
+                      );
+                    }
+                    if (snapshot.hasError) {
+                      final error = snapshot.error;
+                      final locked =
+                          error is AppFailure &&
+                          (error.code == 'FEATURE_NOT_INCLUDED' ||
+                              error.code == 'SUBSCRIPTION_REQUIRED');
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: 18),
+                        child: Column(
+                          children: [
+                            _logoPreview(state),
+                            const SizedBox(height: 10),
+                            Text(
+                              locked
+                                  ? 'Foto profil usaha memerlukan paket Pro atau trial Pro yang aktif.'
+                                  : 'Akses foto profil usaha belum dapat diperiksa.',
+                              textAlign: TextAlign.center,
+                            ),
+                            TextButton(
+                              onPressed: locked
+                                  ? _openSubscription
+                                  : _refreshLogoAccess,
+                              child: Text(locked ? 'Lihat paket' : 'Coba lagi'),
+                            ),
+                            if (locked)
+                              TextButton(
+                                onPressed: _refreshLogoAccess,
+                                child: const Text('Cek akses lagi'),
+                              ),
+                          ],
+                        ),
+                      );
                     }
                     return Column(
                       children: [

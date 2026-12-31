@@ -26,12 +26,22 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
         } catch (_) {
           /* Optional identifier prefill never blocks login. */
         }
-        await _repository.prepareForLogin();
+        // Sesi tersimpan dipulihkan dahulu; token tidak dihapus hanya
+        // karena halaman login tampil. Bila sesi valid, router mengarahkan
+        // langsung ke Home. Bila refresh kedaluwarsa, restore() membersihkan
+        // token lalu kembali ke form.
+        final restored = await _repository.restore();
         if (!emit.isDone) {
-          emit(state.copyWith(status: LoginStatus.idle));
+          if (restored != null) {
+            emit(state.copyWith(status: LoginStatus.ready, entry: restored));
+          } else {
+            emit(state.copyWith(status: LoginStatus.idle));
+          }
         }
       } on AppFailure catch (error) {
         if (!emit.isDone) {
+          // Gagal memeriksa (mis. offline): sesi disimpan tetap utuh dan
+          // form tetap bisa dipakai untuk masuk manual.
           emit(
             state.copyWith(status: LoginStatus.failure, error: error.message),
           );

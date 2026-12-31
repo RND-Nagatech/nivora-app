@@ -1,4 +1,6 @@
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:nivora/features/login/data/datasources/installation_id_source.dart';
 import 'package:nivora/features/login/data/datasources/login_local_source.dart';
 import 'package:nivora/features/login/data/datasources/login_remote_source.dart';
 import 'package:nivora/features/login/data/models/remembered_login_model.dart';
@@ -14,6 +16,17 @@ final json = <String, Object>{
   'accessExpiresAt': '2030-01-01T00:15:00Z',
   'expiresAt': '2030-01-31T00:00:00Z',
 };
+
+class Installation extends InstallationIdSource {
+  String value = '3f2e7d1a-9b4c-4d8e-8f1a-2b3c4d5e6f7a';
+  int reads = 0;
+  Installation() : super(const FlutterSecureStorage());
+  @override
+  Future<String> read() async {
+    reads++;
+    return value;
+  }
+}
 
 class Local implements LoginLocalSource {
   bool cleared = false;
@@ -81,13 +94,20 @@ class Remote implements LoginRemoteSource {
   int refreshes = 0;
   bool expired = false;
   bool refreshRejected = false;
+  bool logoutFails = false;
   Object? response = json;
+  final List<String> installationIds = [];
   @override
   Future<Object?> login({
     required String identifier,
     required String password,
     required bool rememberMe,
-  }) async => response;
+    required String installationId,
+  }) async {
+    installationIds.add(installationId);
+    return response;
+  }
+
   @override
   Future<Object?> me() async {
     if (expired) {
@@ -106,7 +126,14 @@ class Remote implements LoginRemoteSource {
   }
 
   @override
-  Future<void> logout(String token) async {}
+  Future<void> logout(String token) async {
+    if (logoutFails) {
+      throw const AppFailure(
+        'Layanan tidak dapat dihubungi. Periksa koneksi Anda.',
+        code: 'NETWORK_ERROR',
+      );
+    }
+  }
 }
 
 void main() {
@@ -117,7 +144,12 @@ void main() {
       final local = Local()
         ..identifier = 'previous@example.test'
         ..password = 'previous-password';
-      final repository = LoginRepositoryImpl(Remote(), local, tokens);
+      final repository = LoginRepositoryImpl(
+        Remote(),
+        local,
+        tokens,
+        Installation(),
+      );
       final entry = await repository.login(
         const LoginInput(
           identifier: 'owner@example.test',
@@ -133,7 +165,12 @@ void main() {
   );
   test('remember on refills both fields after logout', () async {
     final local = Local();
-    final repository = LoginRepositoryImpl(Remote(), local, Tokens());
+    final repository = LoginRepositoryImpl(
+      Remote(),
+      local,
+      Tokens(),
+      Installation(),
+    );
     await repository.login(
       const LoginInput(
         identifier: 'owner@example.test',
@@ -153,26 +190,72 @@ void main() {
     expect((await repository.readRememberedLogin())?.password, isNull);
   });
   test(
-    'opening login again clears the old session but keeps remembered fields',
+    'repeated login on the same phone sends the same installation id',
     () async {
-      final tokens = Tokens()
-        ..value = const SessionTokens(
-          accessToken: 'old-access',
-          refreshToken: 'old-refresh',
+      final installation = Installation();
+      final remote = Remote();
+      final repository = LoginRepositoryImpl(
+        remote,
+        Local(),
+        Tokens(),
+        installation,
+      );
+      for (var i = 0; i < 3; i++) {
+        await repository.login(
+          const LoginInput(
+            identifier: 'owner@example.test',
+            password: 'password',
+            rememberMe: true,
+          ),
         );
-      final local = Local()
-        ..identifier = 'owner@example.test'
-        ..password = 'remembered-password';
-      final repository = LoginRepositoryImpl(Remote(), local, tokens);
-
-      await repository.prepareForLogin();
-
-      expect(tokens.value, isNull);
-      final remembered = await repository.readRememberedLogin();
-      expect(remembered?.identifier, 'owner@example.test');
-      expect(remembered?.password, 'remembered-password');
+      }
+      expect(installation.reads, 3);
+      expect(
+        remote.installationIds,
+        List.filled(3, '3f2e7d1a-9b4c-4d8e-8f1a-2b3c4d5e6f7a'),
+      );
     },
   );
+  test('server session notice (kicked device) reaches the entry', () async {
+    final remote = Remote()
+      ..response = {
+        ...json,
+        'sessionNotice': 'Batas perangkat paket tercapai.',
+      };
+    final repository = LoginRepositoryImpl(
+      remote,
+      Local(),
+      Tokens(),
+      Installation(),
+    );
+    final entry = await repository.login(
+      const LoginInput(
+        identifier: 'owner@example.test',
+        password: 'password',
+        rememberMe: true,
+      ),
+    );
+    expect(entry.preferenceNotice, 'Batas perangkat paket tercapai.');
+  });
+  test('logout offline keeps stored tokens for retry', () async {
+    final tokens = Tokens()
+      ..value = const SessionTokens(
+        accessToken: 'access',
+        refreshToken: 'refresh',
+      );
+    final remote = Remote()..logoutFails = true;
+    final repository = LoginRepositoryImpl(
+      remote,
+      Local(),
+      tokens,
+      Installation(),
+    );
+    await expectLater(repository.logout(), throwsA(isA<AppFailure>()));
+    expect(tokens.value, isNotNull);
+    remote.logoutFails = false;
+    await repository.logout();
+    expect(tokens.value, isNull);
+  });
   test('legacy saved identifier remains readable without a password', () {
     final model = RememberedLoginModel.fromJson({
       'identifier': 'owner@example.test',
@@ -186,6 +269,7 @@ void main() {
       Remote()..response = {'user': {}},
       Local(),
       tokens,
+      Installation(),
     );
     await expectLater(
       repository.login(
@@ -208,7 +292,12 @@ void main() {
           refreshToken: 'refresh',
         );
       final remote = Remote()..expired = true;
-      final repository = LoginRepositoryImpl(remote, Local(), tokens);
+      final repository = LoginRepositoryImpl(
+        remote,
+        Local(),
+        tokens,
+        Installation(),
+      );
       expect((await repository.restore())?.user.id, 'USR-000001');
       expect(remote.refreshes, 1);
       expect(tokens.value?.accessToken, json['accessToken']);
@@ -225,7 +314,12 @@ void main() {
       final remote = Remote()
         ..expired = true
         ..refreshRejected = true;
-      final repository = LoginRepositoryImpl(remote, Local(), tokens);
+      final repository = LoginRepositoryImpl(
+        remote,
+        Local(),
+        tokens,
+        Installation(),
+      );
       expect(await repository.restore(), isNull);
       expect(tokens.value, isNull);
     },

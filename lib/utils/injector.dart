@@ -72,6 +72,7 @@ import '../features/splashscreen/domain/repositories/splashscreen_repository.dar
 import '../features/splashscreen/domain/entities/splashscreen_content.dart';
 import '../features/splashscreen/presentation/bloc/splashscreen_bloc.dart';
 import 'constants.dart';
+import '../features/login/data/datasources/installation_id_source.dart';
 import '../features/login/data/datasources/login_local_source.dart';
 import '../features/login/data/datasources/login_remote_source.dart';
 import '../features/login/data/repositories/login_repository_impl.dart';
@@ -262,12 +263,16 @@ void configureDependencies() {
   getIt.registerLazySingleton(
     () => LoginLocalSource(const FlutterSecureStorage()),
   );
+  getIt.registerLazySingleton(
+    () => InstallationIdSource(const FlutterSecureStorage()),
+  );
   getIt.registerLazySingleton(() => LoginRemoteSource(getIt<ApiClient>()));
   getIt.registerLazySingleton<LoginRepository>(
     () => LoginRepositoryImpl(
       getIt<LoginRemoteSource>(),
       getIt<LoginLocalSource>(),
       getIt<TokenStore>(),
+      getIt<InstallationIdSource>(),
     ),
   );
   getIt.registerLazySingleton(() => SubmitLogin(getIt<LoginRepository>()));

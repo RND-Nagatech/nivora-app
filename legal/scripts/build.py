@@ -8,7 +8,7 @@ import sys
 
 root = Path(__file__).resolve().parents[1]
 subprocess.run([sys.executable, str(root / 'scripts/sync.py')], check=True)
-flutter_project = root.parent / 'flutter_apk'
+flutter_project = root.parent if (root.parent / 'pubspec.yaml').is_file() else root.parent / 'flutter_apk'
 subprocess.run(
     [
         'flutter', 'build', 'web', '--release', '--no-wasm-dry-run',
@@ -23,7 +23,7 @@ if output.exists():
 output.mkdir()
 for name in ('index.html', 'landing.css', 'styles.css', 'site.js'):
     shutil.copy2(root / name, output / name)
-for name in ('assets', 'syarat-dan-ketentuan', 'kebijakan-privasi', 'support', 'hapus-akun'):
+for name in ('assets', 'syarat-dan-ketentuan', 'kebijakan-privasi', 'support', 'faq', 'hapus-akun'):
     shutil.copytree(root / name, output / name)
 flutter_web = flutter_project / 'build/web'
 shutil.copytree(flutter_web, output / 'flutter-demo')

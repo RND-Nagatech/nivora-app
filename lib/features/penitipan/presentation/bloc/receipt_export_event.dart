@@ -1,4 +1,4 @@
-enum ReceiptExportAction { save, share, print, bluetooth }
+enum ReceiptExportAction { save, share, print, bluetooth, bluetoothText }
 
 sealed class ReceiptExportEvent {
   const ReceiptExportEvent();

@@ -74,13 +74,17 @@ import '../features/subscriptions/presentation/subscriptions_event.dart';
 import '../features/subscriptions/presentation/subscriptions_page.dart';
 import '../features/legal/presentation/legal_page.dart';
 
+/// Observer rute global agar halaman dapat memuat ulang data saat kembali
+/// dari halaman lain (RouteAware.didPopNext).
+final routeObserver = RouteObserver<ModalRoute<void>>();
+
 GoRouter createAppRouter(
   LoginBloc auth,
   Listenable refresh, {
   required bool introCompleted,
   List<NavigatorObserver> observers = const [],
 }) => GoRouter(
-  observers: observers,
+  observers: [...observers, routeObserver],
   initialLocation: introCompleted ? AppRoutes.login : AppRoutes.splashWelcome,
   refreshListenable: refresh,
   redirect: (context, state) {
@@ -386,6 +390,10 @@ GoRouter createAppRouter(
     GoRoute(
       path: '/more/support',
       builder: (context, state) => const LegalPage(slug: 'support'),
+    ),
+    GoRoute(
+      path: '/more/faq',
+      builder: (context, state) => const LegalPage(slug: 'faq'),
     ),
     GoRoute(
       path: '/more/deletion-info',

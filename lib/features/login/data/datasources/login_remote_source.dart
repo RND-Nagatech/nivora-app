@@ -8,12 +8,14 @@ class LoginRemoteSource {
     required String identifier,
     required String password,
     required bool rememberMe,
+    required String installationId,
   }) => _api.post(
     ApiConstants.login,
     data: {
       'identifier': identifier,
       'password': password,
       'rememberMe': rememberMe,
+      'installationId': installationId,
     },
     authenticated: false,
   );

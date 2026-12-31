@@ -1,6 +1,7 @@
 import '../../../setup_guide/presentation/setup_tour.dart';
 import '../../../setup_guide/presentation/setup_guide_host.dart';
 import '../../../setup_guide/presentation/setup_guide_bloc.dart';
+import '../../../../routing/app_router.dart';
 import '../../../../routing/app_routes.dart';
 import '../../../penitipan/domain/entities/consignment.dart';
 import 'package:go_router/go_router.dart';
@@ -69,8 +70,9 @@ class HomePage extends StatefulWidget {
   State<HomePage> createState() => _HomePageState();
 }
 
-class _HomePageState extends State<HomePage> {
+class _HomePageState extends State<HomePage> with RouteAware {
   final ScrollController _scrollController = ScrollController();
+  Uint8List? _logo;
   late _Section section = switch (widget.initialSection) {
     'products' => _Section.products,
     'consignments' => _Section.consignments,
@@ -80,9 +82,41 @@ class _HomePageState extends State<HomePage> {
   int chartDays = 30;
 
   @override
+  void initState() {
+    super.initState();
+    _loadLogo();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final route = ModalRoute.of(context);
+    if (route != null) routeObserver.subscribe(this, route);
+  }
+
+  @override
   void dispose() {
+    routeObserver.unsubscribe(this);
     _scrollController.dispose();
     super.dispose();
+  }
+
+  @override
+  void didPopNext() {
+    // Kembali dari halaman lain (mis. pengaturan profil usaha):
+    // muat ulang logo agar perubahan langsung tampil di header.
+    _loadLogo();
+  }
+
+  Future<void> _loadLogo() async {
+    Uint8List? logo;
+    try {
+      logo = await widget.businessRepository.logo();
+    } catch (_) {
+      /* Gagal memuat logo: pertahankan ikon toko bawaan. */
+    }
+    if (!mounted) return;
+    setState(() => _logo = logo);
   }
 
   void _open(_Section target) {
@@ -326,11 +360,20 @@ class _HomePageState extends State<HomePage> {
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(18),
                         ),
-                        padding: const EdgeInsets.all(8),
-                        child: Image.asset(
-                          AppAssets.homeStore,
-                          fit: BoxFit.contain,
-                        ),
+                        clipBehavior: Clip.antiAlias,
+                        child: _logo == null
+                            ? Padding(
+                                padding: const EdgeInsets.all(8),
+                                child: Image.asset(
+                                  AppAssets.homeStore,
+                                  fit: BoxFit.contain,
+                                ),
+                              )
+                            : Image.memory(
+                                _logo!,
+                                fit: BoxFit.cover,
+                                gaplessPlayback: true,
+                              ),
                       ),
                       const SizedBox(width: 12),
                       Expanded(

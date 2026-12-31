@@ -1,9 +1,9 @@
-import 'dart:async';
 import '../../../../shared/errors/app_failure.dart';
 import '../../../../shared/network/token_store.dart';
 import '../../domain/entities/login_entry.dart';
 import '../../domain/repositories/login_repository.dart';
 import '../../domain/value_objects/login_input.dart';
+import '../datasources/installation_id_source.dart';
 import '../datasources/login_local_source.dart';
 import '../datasources/login_remote_source.dart';
 import '../models/login_session_model.dart';
@@ -12,8 +12,14 @@ class LoginRepositoryImpl implements LoginRepository {
   final LoginRemoteSource _remote;
   final LoginLocalSource _local;
   final TokenStore _tokens;
+  final InstallationIdSource _installation;
   int _operation = 0;
-  LoginRepositoryImpl(this._remote, this._local, this._tokens);
+  LoginRepositoryImpl(
+    this._remote,
+    this._local,
+    this._tokens,
+    this._installation,
+  );
 
   void _check(int operation) {
     if (operation != _operation) {
@@ -25,33 +31,16 @@ class LoginRepositoryImpl implements LoginRepository {
   }
 
   @override
-  Future<void> prepareForLogin() async {
-    final operation = ++_operation;
-    final previous = await _tokens.readTokens();
-    _check(operation);
-    await _tokens.clear();
-    _check(operation);
-    if (previous != null) {
-      unawaited(_revokePreviousSession(previous.refreshToken));
-    }
-  }
-
-  Future<void> _revokePreviousSession(String refreshToken) async {
-    try {
-      await _remote.logout(refreshToken);
-    } catch (_) {
-      // The local session is already gone; server expiry remains the fallback.
-    }
-  }
-
-  @override
   Future<LoginEntry> login(LoginInput input) async {
     final operation = ++_operation;
+    final installationId = await _installation.read();
+    _check(operation);
     final model = LoginSessionModel.fromJson(
       await _remote.login(
         identifier: input.identifier,
         password: input.password,
         rememberMe: input.rememberMe,
+        installationId: installationId,
       ),
     );
     _check(operation);

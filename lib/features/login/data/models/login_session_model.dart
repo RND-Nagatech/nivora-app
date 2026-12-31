@@ -5,7 +5,8 @@ import '../../domain/entities/login_entry.dart';
 class LoginSessionModel {
   final LoginUser user;
   final SessionTokens tokens;
-  const LoginSessionModel(this.user, this.tokens);
+  final String? sessionNotice;
+  const LoginSessionModel(this.user, this.tokens, {this.sessionNotice});
 
   static LoginUser parseUser(Object? value) {
     if (value is Map && value['user'] is Map) {
@@ -50,6 +51,11 @@ class LoginSessionModel {
           accessToken: value['accessToken'] as String,
           refreshToken: value['refreshToken'] as String,
         ),
+        sessionNotice:
+            value['sessionNotice'] is String &&
+                (value['sessionNotice'] as String).isNotEmpty
+            ? value['sessionNotice'] as String
+            : null,
       );
     }
     throw const AppFailure(
@@ -58,5 +64,5 @@ class LoginSessionModel {
     );
   }
   LoginEntry toEntity({String? notice}) =>
-      LoginEntry(user: user, preferenceNotice: notice);
+      LoginEntry(user: user, preferenceNotice: notice ?? sessionNotice);
 }

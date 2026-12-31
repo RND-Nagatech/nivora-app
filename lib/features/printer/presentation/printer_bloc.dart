@@ -45,6 +45,7 @@ class PrinterState {
   final int paperWidth;
   final bool scanning;
   final bool busy;
+  final bool bluetoothOff;
   final String? message;
   const PrinterState({
     this.devices = const [],
@@ -53,6 +54,7 @@ class PrinterState {
     this.paperWidth = 58,
     this.scanning = false,
     this.busy = false,
+    this.bluetoothOff = false,
     this.message,
   });
 }
@@ -166,6 +168,21 @@ class PrinterBloc extends Bloc<PrinterEvent, PrinterState> {
         );
       }
       return;
+    }
+    if (event is PrinterScan || event is PrinterConnect) {
+      if (!await repository.bluetoothOn()) {
+        emit(
+          PrinterState(
+            paperWidth: state.paperWidth,
+            devices: state.devices,
+            connected: repository.connected,
+            saved: state.saved,
+            scanning: state.scanning,
+            bluetoothOff: true,
+          ),
+        );
+        return;
+      }
     }
     await _stop();
     emit(

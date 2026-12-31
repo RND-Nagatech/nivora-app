@@ -20,6 +20,7 @@ IconData _documentIcon(String slug) => switch (slug) {
   'kebijakan-privasi' => Icons.privacy_tip_outlined,
   'syarat-dan-ketentuan' => Icons.description_outlined,
   'support' => Icons.support_agent_rounded,
+  'faq' => Icons.help_center_outlined,
   'hapus-akun' => Icons.manage_accounts_outlined,
   _ => Icons.article_outlined,
 };
@@ -30,6 +31,7 @@ String _description(String slug) => switch (slug) {
   'syarat-dan-ketentuan' =>
     'Ketentuan penggunaan layanan dan tanggung jawab pengguna.',
   'support' => 'Temukan bantuan untuk akun dan penggunaan NIVORA.',
+  'faq' => 'Pertanyaan umum dan langkah penyelesaian penggunaan NIVORA.',
   'hapus-akun' => 'Panduan menghapus akun dan data usaha Anda.',
   _ => 'Dokumen layanan NIVORA.',
 };
@@ -156,14 +158,34 @@ class _LegalViewState extends State<_LegalView> {
                                             height: 32,
                                             color: _line,
                                           ),
-                                        Text(
-                                          (i + 1).toString().padLeft(2, '0'),
-                                          style: const TextStyle(
-                                            color: _green,
-                                            fontSize: 12,
-                                            fontWeight: FontWeight.w800,
+                                        if (widget.slug == 'faq') ...[
+                                          Container(
+                                            width: 30,
+                                            height: 30,
+                                            alignment: Alignment.center,
+                                            decoration: const BoxDecoration(
+                                              color: Color(0xFFE0EFDF),
+                                              shape: BoxShape.circle,
+                                            ),
+                                            child: const Text(
+                                              'Q',
+                                              style: TextStyle(
+                                                color: _green,
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.w800,
+                                              ),
+                                            ),
                                           ),
-                                        ),
+                                          const SizedBox(height: 10),
+                                        ] else
+                                          Text(
+                                            (i + 1).toString().padLeft(2, '0'),
+                                            style: const TextStyle(
+                                              color: _green,
+                                              fontSize: 12,
+                                              fontWeight: FontWeight.w800,
+                                            ),
+                                          ),
                                         const SizedBox(height: 4),
                                         Text(
                                           document.sections[i].title,

@@ -68,7 +68,73 @@
         },
         {
           "title": "Dokumen dan akun",
-          "body": "Baca Syarat & Ketentuan dan Kebijakan Privasi melalui tautan di halaman ini. Untuk menghapus akun secara langsung, buka Pengaturan > Profil Akun > Hapus Akun di aplikasi. Jika tidak dapat masuk, hubungi dukungan."
+          "body": "Baca Pertanyaan Umum (FAQ) untuk langkah penyelesaian penggunaan aplikasi, serta Syarat & Ketentuan dan Kebijakan Privasi melalui tautan di halaman ini. Untuk menghapus akun secara langsung, buka Pengaturan > Profil Akun > Hapus Akun di aplikasi. Jika tidak dapat masuk, hubungi dukungan."
+        }
+      ]
+    },
+    {
+      "slug": "faq",
+      "title": "Pertanyaan Umum (FAQ)",
+      "sections": [
+        {
+          "title": "Bagaimana cara mulai menggunakan NIVORA?",
+          "body": "1. Pasang aplikasi NIVORA dan buka halaman Daftar. 2. Isi nama, email, dan password minimal 12 karakter; nomor HP bersifat opsional. 3. Setujui Syarat & Ketentuan dan Kebijakan Privasi, lalu daftar. 4. Masuk dengan akun yang baru dibuat. 5. Isi nama usaha saat diminta, tambahkan produk dan mitra toko, lalu mulai mencatat penitipan."
+        },
+        {
+          "title": "Bagaimana cara menambah produk?",
+          "body": "1. Buka tab Produk. 2. Ketuk tombol Tambah Produk. 3. Isi nama produk, harga referensi, dan stok awal. 4. Tambahkan foto JPG/PNG maksimal 5 MB bila perlu. 5. Simpan. Catatan: harga referensi bukan harga titip per toko, dan stok awal hanya diisi saat produk pertama kali dibuat; mengubah produk tidak mengubah stok."
+        },
+        {
+          "title": "Bagaimana cara membuat catatan penitipan?",
+          "body": "1. Buka tab Penitipan. 2. Ketuk tombol buat penitipan. 3. Pilih toko, produk, tanggal batch, jumlah barang, dan catatan bila perlu. 4. Pilih Simpan Draft bila catatan belum final; stok belum berubah. 5. Pilih Konfirmasi bila sudah yakin; stok dan catatan usaha langsung tercatat. Periksa kembali isi sebelum mengonfirmasi."
+        },
+        {
+          "title": "Bagaimana cara mengubah atau membatalkan penitipan?",
+          "body": "Penitipan yang masih draft dapat dibuka dari detailnya, lalu diubah atau dibatalkan. Penitipan yang sudah dikonfirmasi tidak dapat dibatalkan langsung; pengembalian barang dicatat melalui tab Penarikan, dan bukti penitipan tetap dapat dicetak dari halaman detail."
+        },
+        {
+          "title": "Bagaimana cara mencatat penjualan?",
+          "body": "1. Buka tab Penjualan. 2. Pilih toko dan batch aktif yang akan dicek. 3. Isi jumlah terjual untuk setiap produk. 4. Simpan. Tagihan toko dihitung otomatis dari jumlah terjual dan harga yang tercatat pada penitipan."
+        },
+        {
+          "title": "Bagaimana cara memproses penarikan barang?",
+          "body": "1. Buka tab Penarikan. 2. Daftar batch diurutkan berdasarkan tanggal: H-1, Hari Ini, dan Lewat. 3. Pilih batch yang akan diproses. 4. Catat barang yang kembali dan barang yang terjual; barang terjual otomatis menjadi tagihan toko. 5. Simpan penerimaan barang."
+        },
+        {
+          "title": "Bagaimana cara menambah mitra toko?",
+          "body": "1. Buka Lainnya. 2. Pilih Mitra Toko. 3. Ketuk tombol tambah. 4. Isi nama dan informasi toko. 5. Simpan. Mitra toko digunakan saat membuat penitipan, mencatat penjualan, dan memproses penarikan."
+        },
+        {
+          "title": "Bagaimana cara mencetak bukti penitipan dan struk?",
+          "body": "Bukti penitipan: buka detail penitipan lalu cetak atau unduh PDF. Struk usaha: atur di Lainnya > Pengaturan > Profil Usaha. Printer thermal Bluetooth: 1. Nyalakan Bluetooth di perangkat. 2. Buka Lainnya > Perangkat Printer. 3. Ketuk Cari printer dan pilih perangkat. 4. Ketuk Cetak tes untuk memastikan koneksi. 5. Sesuaikan lebar kertas 58 mm atau 80 mm. Untuk printer serial di Android, pasangkan dahulu printer di pengaturan Bluetooth perangkat."
+        },
+        {
+          "title": "Bagaimana cara melihat laporan?",
+          "body": "1. Buka menu Laporan. 2. Pilih jenis laporan, misalnya penjualan atau produk. 3. Pilih periode bulan yang ingin dilihat. 4. Baca ringkasan di layar, atau unduh PDF/Excel sesuai paket yang aktif."
+        },
+        {
+          "title": "Bagaimana cara mengganti password?",
+          "body": "1. Buka Lainnya > Pengaturan > Profil Akun. 2. Pilih Ubah Password. 3. Masukkan password saat ini dan password baru. 4. Simpan. Demi keamanan, sesi login di perangkat lain akan dicabut setelah password berubah."
+        },
+        {
+          "title": "Lupa password?",
+          "body": "1. Di halaman login, ketuk Lupa password. 2. Masukkan email akun. 3. Periksa email Anda untuk kode OTP; tombol kirim ulang memiliki jeda tunggu. 4. Masukkan kode dan buat password baru. 5. Masuk dengan password baru."
+        },
+        {
+          "title": "Kenapa muncul pesan batas perangkat paket tercapai?",
+          "body": "Paket langganan membatasi jumlah perangkat yang dapat masuk secara bersamaan. Solusinya: 1. Keluar (logout) dari aplikasi di perangkat lain yang sudah tidak dipakai, lalu coba masuk kembali. 2. Jika perangkat lain tidak dapat diakses, gunakan Lupa password; mengganti password mencabut semua sesi lama, sehingga Anda dapat masuk kembali. 3. Login berikutnya pada perangkat yang sama tidak memakai slot tambahan."
+        },
+        {
+          "title": "Bagaimana cara melihat status langganan?",
+          "body": "Buka Lainnya > Langganan. Halaman ini menampilkan paket aktif, status masa berlangganan, dan invoice. Pembayaran dilakukan secara daring melalui penyedia yang ditampilkan aplikasi; ikuti instruksi hingga status berubah menjadi aktif."
+        },
+        {
+          "title": "Bagaimana cara memakai pengingat?",
+          "body": "Menu Pengingat menampilkan daftar dari jadwal dan tanggal kedaluwarsa batch penitipan. Ketuk sebuah pengingat untuk membuka pengecekan batch terkait secara langsung, sehingga barang yang mendekati kedaluwarsa dapat segera ditindaklanjuti."
+        },
+        {
+          "title": "Bagaimana cara menghapus akun?",
+          "body": "1. Buka Lainnya > Pengaturan > Profil Akun. 2. Pilih Hapus Akun. 3. Masukkan password untuk verifikasi dan ikuti konfirmasi. 4. Setelah berhasil, akun, data usaha, dan sesi login dihapus dari database aktif. Penghapusan bersifat permanen; pastikan data penting sudah dicadangkan."
         }
       ]
     },
